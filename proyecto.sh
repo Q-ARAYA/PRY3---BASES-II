@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Ejecutar desde WSL: bash proyecto.sh iniciar|estado|preparar|importar|verificar|modelo|verificar-modelo|probar-modelo|sql|detener
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+case "${1:-}" in
+  iniciar)
+    docker compose up -d --wait --wait-timeout 240
+    echo "Esperando que las bases existentes estén accesibles..."
+    for intento in {1..30}; do
+      if printf '%s\n' "IF DB_ID(N'BikeStores') IS NOT NULL EXEC(N'USE BikeStores; SELECT 1;'); IF DB_ID(N'BikeStoresDW') IS NOT NULL EXEC(N'USE BikeStoresDW; SELECT 1;');" | bash proyecto.sh sql >/dev/null 2>&1; then
+        echo "SQL Server y bases disponibles."
+        exit 0
+      fi
+      sleep 2
+    done
+    echo "Las bases aún no están disponibles; revisar docker compose logs sqlserver." >&2
+    exit 1
+    ;;
+  estado)
+    docker compose ps
+    ;;
+  importar)
+    bash proyecto.sh sql < sql/01-bikestores.sql
+    ;;
+  verificar)
+    bash proyecto.sh sql < sql/02-verificar-origen.sql
+    ;;
+  modelo)
+    bash proyecto.sh sql < sql/03-modelo-dw.sql
+    bash proyecto.sh verificar-modelo
+    ;;
+  verificar-modelo)
+    bash proyecto.sh sql < sql/04-verificar-modelo.sql
+    ;;
+  probar-modelo)
+    bash proyecto.sh sql < sql/05-probar-modelo.sql
+    bash proyecto.sh verificar-modelo
+    ;;
+  sql|preparar)
+    if [ "${1}" = preparar ]; then
+      bash proyecto.sh sql < sql/00-inicio.sql
+    else
+      docker compose exec -T sqlserver sh -c '
+        export SQLCMDPASSWORD="$MSSQL_SA_PASSWORD"
+        exec /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -I -b
+      '
+    fi
+    ;;
+  detener)
+    docker compose stop
+    ;;
+  *)
+    echo "Uso: bash proyecto.sh iniciar|estado|preparar|importar|verificar|modelo|verificar-modelo|probar-modelo|sql|detener"
+    exit 1
+    ;;
+esac

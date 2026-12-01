@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.bak
+*.trn
+*.log
+.vs/
+bin/
+obj/
+*.user
+*.suo
+tmp/
