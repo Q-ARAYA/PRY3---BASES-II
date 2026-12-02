@@ -17,8 +17,10 @@ BEGIN TRY
     BEGIN TRANSACTION;
     DECLARE @Pruebas int = 0, @Rechazado bit;
     -- Identificadores de prueba fuera del rango del conjunto original.
-    INSERT dw.DimFecha VALUES (20261130, '2026-11-30', 2026, 11, 30, 4, N'Noviembre'),
-                             (20261201, '2026-12-01', 2026, 12, 1, 4, N'Diciembre');
+    IF NOT EXISTS (SELECT 1 FROM dw.DimFecha WHERE FechaKey = 20261130)
+        INSERT dw.DimFecha VALUES (20261130, '2026-11-30', 2026, 11, 30, 4, N'Noviembre');
+    IF NOT EXISTS (SELECT 1 FROM dw.DimFecha WHERE FechaKey = 20261201)
+        INSERT dw.DimFecha VALUES (20261201, '2026-12-01', 2026, 12, 1, 4, N'Diciembre');
     INSERT dw.DimTienda (TiendaID, NombreTienda) VALUES (2147483000, N'Prueba temporal');
     DECLARE @Tienda int = SCOPE_IDENTITY();
     INSERT dw.DimEmpleado (EmpleadoID, NombreCompleto, Email, Activo, TiendaIDOrigen)
@@ -166,7 +168,7 @@ BEGIN TRY
     SET @Pruebas += 1;
     SET @Rechazado = 0;
     BEGIN TRY
-        INSERT dw.DimFecha VALUES (20261202, '2026-12-03', 2026, 12, 3, 4, N'Diciembre');
+        INSERT dw.DimFecha VALUES (-1, '0001-01-01', 1, 1, 1, 1, N'Enero');
     END TRY BEGIN CATCH
         IF ERROR_NUMBER() <> 547 THROW;
         SET @Rechazado = 1;

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ejecutar desde WSL: bash proyecto.sh iniciar|estado|preparar|importar|verificar|modelo|verificar-modelo|probar-modelo|sql|detener
+# Ejecutar desde WSL: bash proyecto.sh iniciar|estado|preparar|importar|verificar|modelo|verificar-modelo|probar-modelo|preparar-etl|verificar-carga|preparar-scd|verificar-scd|probar-scd|sql|detener
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 case "${1:-}" in
@@ -36,6 +36,24 @@ case "${1:-}" in
     bash proyecto.sh sql < sql/05-probar-modelo.sql
     bash proyecto.sh verificar-modelo
     ;;
+  preparar-etl)
+    bash proyecto.sh sql < sql/06-etl-inicial.sql
+    ;;
+  verificar-carga)
+    bash proyecto.sh sql < sql/07-verificar-carga.sql
+    ;;
+  preparar-scd)
+    bash proyecto.sh preparar-etl
+    bash proyecto.sh sql < sql/09-actualizar-scd.sql
+    ;;
+  verificar-scd)
+    printf '%s\n' 'USE BikeStoresDW; EXEC etl.usp_VerificarActualizacion;' | bash proyecto.sh sql
+    bash proyecto.sh verificar-modelo
+    ;;
+  probar-scd)
+    bash proyecto.sh sql < sql/10-probar-scd.sql
+    bash proyecto.sh verificar-scd
+    ;;
   sql|preparar)
     if [ "${1}" = preparar ]; then
       bash proyecto.sh sql < sql/00-inicio.sql
@@ -50,7 +68,7 @@ case "${1:-}" in
     docker compose stop
     ;;
   *)
-    echo "Uso: bash proyecto.sh iniciar|estado|preparar|importar|verificar|modelo|verificar-modelo|probar-modelo|sql|detener"
+    echo "Uso: bash proyecto.sh iniciar|estado|preparar|importar|verificar|modelo|verificar-modelo|probar-modelo|preparar-etl|verificar-carga|preparar-scd|verificar-scd|probar-scd|sql|detener"
     exit 1
     ;;
 esac
