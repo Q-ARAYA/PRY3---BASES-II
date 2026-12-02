@@ -75,7 +75,7 @@ Para enviar consultas: `bash proyecto.sh sql < sql/00-inicio.sql`.
 3. [x] Diseñar y crear el modelo dimensional del DW; doce pruebas reales aprobadas.
 4. [x] Ejecutar la carga inicial en SSIS: paquete Success, conteos y totales contrastados con BikeStores.
 5. [x] Implementar SCD1/SCD2; 17 comprobaciones SSIS, dos pruebas de rollback y doce de integridad aprobadas.
-6. [ ] Crear el orquestador/job, registros de ejecución y recuperación ante fallos.
+6. [ ] Crear el orquestador/job, registros de ejecución y recuperación ante fallos. Subtarea 6.1 completada; faltan 6.2 a 6.5.
 7. [ ] Crear y publicar el cubo en SSAS.
 8. [ ] Crear los dashboards de ventas e inventario conectados al DW.
 9. [ ] Validar indicadores contra BikeStores y preparar la demostración.
@@ -551,4 +551,76 @@ Estado final sin fixtures: 1446 filas de DimCliente (incluye el técnico), 321 p
 correspondientes a dos capturas de 939 registros (01 y 02/12/2026); la última tiene 13511 unidades.
 Los importes siguen en bruto 8578988.8800, descuento 889872.3224 y neto 7689116.5576.
 
-La siguiente tarea es la 6: programar la ejecución y registrar sus resultados y errores.
+La tarea 6 se desarrolla por subtareas; el registro SQL de 6.1 está preparado y la conexión del lanzador corresponde a 6.2.
+
+## Tarea 6: orquestación, dividida en subtareas
+
+Se avanza una por una. La tarea completa todavía no está terminada.
+
+- [x] 6.1 Registro SQL de ejecuciones: inicio, fin, resultado, duración y error.
+- [ ] 6.2 Conectar el lanzador SSIS con el registro y comprobar ejecuciones reales registradas.
+- [ ] 6.3 Reintentos controlados y recuperación de fallos/interrupciones.
+- [ ] 6.4 Programar la ejecución en Windows, donde está instalado el runtime SSIS.
+- [ ] 6.5 Probar el proceso completo, ejecución programada, errores y recuperación.
+
+### 6.1 Registro SQL completado (02/12/2026)
+
+sql/11-registro-ejecuciones.sql crea etl.Ejecuciones y tres procedimientos. No altera el
+modelo dimensional ni ejecuta los paquetes. Se puede instalar de nuevo sin borrar su historial.
+
+| Dato | Significado |
+| --- | --- |
+| EjecucionID | GUID para identificar una ejecución y reconocer reenvíos de la misma solicitud. |
+| TipoCarga / Paquete | Inicial o Actualizacion; el nombre del paquete se deriva del tipo. |
+| Origen | Manual, Programador o Prueba. |
+| Estado | EnCurso, Correcta, Fallida o Interrumpida. |
+| InicioUtc / FinUtc | Fechas del servidor en UTC; FinUtc está vacío mientras siga en curso. |
+| CodigoSalida | 0 significa éxito; una falla tiene código distinto de 0; una interrupción puede no tener código conocido. |
+| Mensaje | Detalle de hasta 2000 caracteres; el listado muestra los primeros 300. |
+| DuracionMs | Duración calculada al terminar; NULL si todavía no tiene fin. |
+
+Las operaciones son:
+
+- etl.usp_RegistrarInicio: genera o recibe el ID y registra el estado EnCurso. Reenviar el
+  mismo ID con el mismo tipo y origen devuelve el registro existente, sin abrirlo otra vez.
+- etl.usp_RegistrarFin: cierra como Correcta, Fallida o Interrumpida. No permite éxito con
+  código de error, ni cerrar un ID inexistente, ni cambiar el resultado ya cerrado.
+  Reenviar exactamente el mismo resultado conserva la primera hora de fin.
+- etl.usp_ListarEjecuciones: consulta las últimas 20; admite un límite entre 1 y 200.
+
+Cada intento que se quiera registrar como una ejecución distinta necesita un ID nuevo.
+No se borran los resultados fallidos para reemplazarlos por éxitos. La vinculación de
+intentos y los reintentos automáticos se diseñarán en 6.3.
+
+Desde WSL, en la raíz:
+
+```bash
+bash proyecto.sh iniciar
+bash proyecto.sh preparar-registro
+bash proyecto.sh probar-registro
+bash proyecto.sh ver-ejecuciones
+```
+
+Para consultar un mensaje completo desde SQL:
+
+```sql
+USE BikeStoresDW;
+SELECT EjecucionID,Estado,InicioUtc,FinUtc,CodigoSalida,Mensaje
+FROM etl.Ejecuciones
+ORDER BY InicioUtc DESC;
+```
+
+Pasaron doce comprobaciones reales del registro: inicio, reenvío de inicio, fin correcto,
+reenvío de fin, error con mensaje, interrupción sin código conocido, resultado cerrado
+inmutable, ID reutilizado para otro tipo, cierre sin inicio, éxito con código inválido,
+tipo inválido y límite inválido. Todas las filas de prueba fueron revertidas.
+La reinstalación conserva la tabla y la verificación del DW sigue aprobada.
+
+Es normal que el historial siga vacío en esta etapa. No se inventan registros de cargas
+anteriores: el lanzador aún no llama a estos procedimientos. Eso corresponde a 6.2.
+Interrumpida es un estado disponible, no un detector automático de procesos muertos;
+esa detección y la recuperación se implementarán en 6.3.
+
+La conexión del lanzador deberá registrar solo errores depurados, sin contraseñas ni
+cadenas de conexión completas. Esta tabla no redacta secretos automáticamente.
+El siguiente paso es 6.2: conectar y probar el registro con SSIS.
