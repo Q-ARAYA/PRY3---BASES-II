@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ejecutar desde WSL: bash proyecto.sh iniciar|estado|preparar|importar|verificar|modelo|verificar-modelo|probar-modelo|preparar-etl|verificar-carga|preparar-scd|verificar-scd|probar-scd|preparar-registro|ver-ejecuciones|probar-registro|sql|detener
+# Ejecutar desde WSL: bash proyecto.sh iniciar|estado|preparar|importar|verificar|modelo|verificar-modelo|probar-modelo|preparar-etl|verificar-carga|preparar-scd|verificar-scd|probar-scd|preparar-registro|ver-ejecuciones|probar-registro|preparar-recuperacion|sql|detener
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 case "${1:-}" in
@@ -63,6 +63,11 @@ case "${1:-}" in
   probar-registro)
     bash proyecto.sh sql < sql/12-probar-registro.sql
     ;;
+  preparar-recuperacion)
+    bash proyecto.sh preparar-registro
+    bash proyecto.sh sql < sql/13-recuperacion.sql
+    bash proyecto.sh preparar-scd
+    ;;
   sql|preparar)
     if [ "${1}" = preparar ]; then
       bash proyecto.sh sql < sql/00-inicio.sql
@@ -77,7 +82,7 @@ case "${1:-}" in
     docker compose stop
     ;;
   *)
-    echo "Uso: bash proyecto.sh iniciar|estado|preparar|importar|verificar|modelo|verificar-modelo|probar-modelo|preparar-etl|verificar-carga|preparar-scd|verificar-scd|probar-scd|preparar-registro|ver-ejecuciones|probar-registro|sql|detener"
+    echo "Uso: bash proyecto.sh iniciar|estado|preparar|importar|verificar|modelo|verificar-modelo|probar-modelo|preparar-etl|verificar-carga|preparar-scd|verificar-scd|probar-scd|preparar-registro|ver-ejecuciones|probar-registro|preparar-recuperacion|sql|detener"
     exit 1
     ;;
 esac

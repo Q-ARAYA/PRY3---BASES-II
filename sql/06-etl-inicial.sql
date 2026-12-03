@@ -238,6 +238,11 @@ BEGIN
         UPDATE etl.ControlInicial SET Publicada = 1;
         -- Si una referencia se perdió en un JOIN o cambió el origen, todo se revierte.
         EXEC etl.usp_VerificarCargaInicial;
+        IF OBJECT_ID(N'etl.usp_ConfirmarPublicacion',N'P') IS NOT NULL
+        BEGIN
+            DECLARE @FechaConfirmada date=(SELECT FechaCaptura FROM etl.ControlInicial);
+            EXEC etl.usp_ConfirmarPublicacion @TipoCarga=N'Inicial',@FechaCaptura=@FechaConfirmada;
+        END;
         COMMIT TRANSACTION;
         EXEC sys.sp_releaseapplock @Resource = N'BikeStoresDW.CargaInicial', @LockOwner = N'Session';
     END TRY

@@ -8,7 +8,7 @@ Proyecto independiente de WideWorldImporters y de los nodos del Proyecto 2.
 - SQL Server 2022 Developer en contenedor Linux, administrado desde WSL.
 - Bases BikeStores (origen) y BikeStoresDW (almacén), en la misma instancia para esta práctica.
 - SSIS 2022 Developer en Windows para las transformaciones y cargas. Paquete generado con el SDK de Microsoft; Visual Studio con su extensión SSIS permite editarlo gráficamente.
-- Ejecución programada del ETL: pendiente elegir el mecanismo compatible con SSIS.
+- Ejecución programada del ETL: Programador de tareas de Windows, cada hora, con SSIS Windows y SQL en Linux.
   SQL Server Agent en Linux admite trabajos T-SQL, pero no el subsistema SSIS.
 - SSAS en Windows para publicar y procesar el cubo; pendiente de instalación y configuración.
 - Power BI Desktop en Windows, conectado al DW, para ambos dashboards.
@@ -25,7 +25,7 @@ Modelo dimensional instalado y verificado en BikeStoresDW (01/12/2026).
 Carga inicial real completada mediante SSIS con resultado Success (01/12/2026, hora de Costa Rica).
 El DW contiene dimensiones y hechos de BikeStores, además del cliente técnico 0.
 Actualización SCD1/SCD2 implementada y ejecutada con SSIS (02/12/2026).
-Están pendientes el cubo, el job y los dashboards.
+Job registrado y validado por horario con fallos y recuperación (tarea 6 completa). Pendientes el cubo y los dashboards.
 
 ## Estructura
 
@@ -75,7 +75,7 @@ Para enviar consultas: `bash proyecto.sh sql < sql/00-inicio.sql`.
 3. [x] Diseñar y crear el modelo dimensional del DW; doce pruebas reales aprobadas.
 4. [x] Ejecutar la carga inicial en SSIS: paquete Success, conteos y totales contrastados con BikeStores.
 5. [x] Implementar SCD1/SCD2; 17 comprobaciones SSIS, dos pruebas de rollback y doce de integridad aprobadas.
-6. [ ] Crear el orquestador/job, registros de ejecución y recuperación ante fallos. Subtarea 6.1 completada; faltan 6.2 a 6.5.
+6. [x] Crear el orquestador/job, registros de ejecución y recuperación ante fallos. Subtareas 6.1 a 6.5 completadas.
 7. [ ] Crear y publicar el cubo en SSAS.
 8. [ ] Crear los dashboards de ventas e inventario conectados al DW.
 9. [ ] Validar indicadores contra BikeStores y preparar la demostración.
@@ -284,7 +284,7 @@ BikeStoresDW ya tiene el modelo de la tarea 3. La tarea 4 cargará las dimension
 Las sesiones que escriban en el DW deben conservar las opciones de SQL del encabezado de
 03-modelo-dw.sql (incluidos QUOTED_IDENTIFIER y ARITHABORT). Son necesarias para los índices
 filtrados y las columnas calculadas. Se configurarán también en las conexiones del ETL.
-La carga inicial SSIS se completó en la tarea 4 y las actualizaciones en la tarea 5. Sigue la orquestación de la tarea 6.
+La carga inicial SSIS se completó en la tarea 4 y las actualizaciones en la tarea 5. La orquestación también se completó en la tarea 6.
 
 ## ETL inicial en SSIS: tarea 4
 
@@ -314,6 +314,7 @@ Desde WSL, en la raíz del proyecto:
 ```bash
 bash proyecto.sh iniciar
 bash proyecto.sh preparar-etl
+bash proyecto.sh preparar-registro
 ```
 
 Desde Windows PowerShell 5.1 x64, en la raíz del mismo proyecto:
@@ -352,7 +353,7 @@ Solo el cliente técnico se excluye del conteo de clientes del origen.
   no una instantánea global entre las ocho tablas. La validación detecta las diferencias comprobadas y revierte;
   no se promete aislamiento completo frente a cualquier cambio concurrente de atributos del origen.
 - Este paquete inicial no crea versiones nuevas; Actualizacion.dtsx implementa los cambios SCD1/SCD2 de la tarea 5.
-- La tarea 6 implementará programación y registro histórico de ejecuciones. ControlInicial es solo el estado de este lote.
+- La tarea 6 implementa programación y registro histórico de ejecuciones. ControlInicial es solo el estado de este lote.
 
 ### Herramientas y validación del entorno
 
@@ -508,7 +509,7 @@ puede empezar a limpiarlo mientras otra extrae. Todos los cambios de negocio, in
 e inserción de versiones, se publican en una sola transacción; un error los revierte juntos.
 ControlActualizacion registra el último intento y Publicada=0 si no termina. No es un historial
 de ejecuciones ni una promesa de conservar el estado de control de un intento anterior:
-el registro histórico y la programación se implementarán en la tarea 6.
+el registro histórico y la programación están implementados y comprobados en la tarea 6.
 
 La carga rechaza bajas físicas de dimensiones u órdenes/líneas presentes en el DW: no borra
 silenciosamente historia. Esas bajas requieren una política adicional. Si desaparece una fila
@@ -551,17 +552,17 @@ Estado final sin fixtures: 1446 filas de DimCliente (incluye el técnico), 321 p
 correspondientes a dos capturas de 939 registros (01 y 02/12/2026); la última tiene 13511 unidades.
 Los importes siguen en bruto 8578988.8800, descuento 889872.3224 y neto 7689116.5576.
 
-La tarea 6 se desarrolla por subtareas; el registro SQL de 6.1 está preparado y la conexión del lanzador corresponde a 6.2.
+La tarea 6 está completa: programación, registro, reintentos y recuperación comprobados. Sigue la tarea 7: el cubo SSAS.
 
 ## Tarea 6: orquestación, dividida en subtareas
 
-Se avanza una por una. La tarea completa todavía no está terminada.
+Las cinco subtareas se completaron y comprobaron una por una.
 
 - [x] 6.1 Registro SQL de ejecuciones: inicio, fin, resultado, duración y error.
-- [ ] 6.2 Conectar el lanzador SSIS con el registro y comprobar ejecuciones reales registradas.
-- [ ] 6.3 Reintentos controlados y recuperación de fallos/interrupciones.
-- [ ] 6.4 Programar la ejecución en Windows, donde está instalado el runtime SSIS.
-- [ ] 6.5 Probar el proceso completo, ejecución programada, errores y recuperación.
+- [x] 6.2 Conectar el lanzador SSIS con el registro y comprobar ejecuciones reales registradas.
+- [x] 6.3 Reintentos controlados y recuperación de fallos/interrupciones.
+- [x] 6.4 Programar la ejecución en Windows, donde está instalado el runtime SSIS.
+- [x] 6.5 Probar el proceso completo, ejecución programada, errores y recuperación.
 
 ### 6.1 Registro SQL completado (02/12/2026)
 
@@ -590,7 +591,7 @@ Las operaciones son:
 
 Cada intento que se quiera registrar como una ejecución distinta necesita un ID nuevo.
 No se borran los resultados fallidos para reemplazarlos por éxitos. La vinculación de
-intentos y los reintentos automáticos se diseñarán en 6.3.
+intentos; los reintentos automáticos están implementados en 6.3.
 
 Desde WSL, en la raíz:
 
@@ -616,11 +617,371 @@ inmutable, ID reutilizado para otro tipo, cierre sin inicio, éxito con código 
 tipo inválido y límite inválido. Todas las filas de prueba fueron revertidas.
 La reinstalación conserva la tabla y la verificación del DW sigue aprobada.
 
-Es normal que el historial siga vacío en esta etapa. No se inventan registros de cargas
-anteriores: el lanzador aún no llama a estos procedimientos. Eso corresponde a 6.2.
+Al terminar 6.1 el historial estaba vacío: sus pruebas se revirtieron y todavía no existía
+la conexión con SSIS. Desde 6.2 se conservan los intentos reales; no se inventan registros de cargas anteriores.
 Interrumpida es un estado disponible, no un detector automático de procesos muertos;
-esa detección y la recuperación se implementarán en 6.3.
+esa detección y la recuperación están implementadas en 6.3.
 
-La conexión del lanzador deberá registrar solo errores depurados, sin contraseñas ni
-cadenas de conexión completas. Esta tabla no redacta secretos automáticamente.
-El siguiente paso es 6.2: conectar y probar el registro con SSIS.
+La tabla no redacta secretos automáticamente. La depuración antes de escribir mensajes se implementó
+en el lanzador de 6.2. La recuperación de 6.3 se describe más abajo; la programación de 6.4 también está descrita más abajo.
+
+### 6.2 Lanzador conectado al registro (02/12/2026)
+
+Completada después del commit 1387e07 de la subtarea 6.1. El cambio está en
+ssis/ejecutar.ps1; no agrega un segundo ejecutor ni cambia los paquetes .dtsx.
+
+Cada ejecución real hace lo siguiente:
+
+1. Lee la configuración local y genera un GUID nuevo para ese intento.
+2. Registra EnCurso en una conexión SQL independiente, antes de cargar y ejecutar el paquete.
+3. Ejecuta CargaInicial o Actualizacion con SSIS, inyectando las credenciales solo en memoria.
+4. Registra Correcta/código 0 o Fallida/código 1 y un mensaje depurado.
+5. Libera paquete y conexiones, sin guardar otra vez el XML del paquete.
+
+El GUID aparece en la consola como "Ejecución: ..." y permite buscar exactamente la fila.
+Inicio y fin se guardan en UTC y la duración la calcula SQL Server.
+La opción -Origen admite Manual (predeterminado), Programador o Prueba. Esto identifica
+al llamador; aún no hay una tarea programada creada.
+
+Preparar el registro desde WSL, antes de usar el nuevo lanzador:
+
+```bash
+bash proyecto.sh iniciar
+bash proyecto.sh preparar-registro
+```
+
+Ejecutar una actualización desde Windows PowerShell 5.1 x64:
+
+```powershell
+powershell.exe -NoProfile -File .\ssis\ejecutar.ps1 -Actualizar
+```
+
+Consultar desde WSL:
+
+```bash
+bash proyecto.sh ver-ejecuciones
+```
+
+La carga inicial también se registra si se invoca sin -Actualizar. Sobre este DW ya cargado,
+su rechazo es esperado y aparece como Fallida, sin borrar ni duplicar datos.
+No usarla para actualizar: para eso existe -Actualizar.
+
+### Validación, errores y alcance
+
+- -Validar comprueba el paquete, pero no crea registros ni ejecuta el ETL. Funciona en ambos modos.
+- Si no se confirma el registro de inicio, SSIS no se ejecuta. No se hace una carga sin trazabilidad.
+- La contraseña literal, Password/Pwd y las líneas con cadenas de conexión se depuran antes
+  de llegar a consola o tabla. El mensaje almacenado está limitado a 2000 caracteres.
+- La salida de consola es UTF-8; los arneses capturan stdout/stderr crudos para evitar que
+  PowerShell divida un mensaje y rompa su comprobación.
+- Si SSIS terminó correctamente pero no se pudo confirmar el cierre de auditoría, se informa
+  esa situación y se devuelve código 2. No se lo convierte en una falla de negocio ni se vuelve a ejecutar.
+- Si falla el paquete y tampoco se puede cerrar la auditoría, se informa el ID y se devuelve 2.
+  La fila puede seguir EnCurso. Usar la recuperación de 6.3 antes de iniciar otra carga.
+- Si falta .env o el entorno Windows requerido, no puede iniciarse el registro SQL; se informa
+  el error local. Con .env disponible, 6.3 guarda además un archivo local por intento antes de conectar a SQL.
+
+| Código del proceso | Significado |
+| --- | --- |
+| 0 | Ejecución y auditoría correctas, o validación correcta sin ejecución. |
+| 1 | Error de paquete/validación/configuración; si se registró un inicio y SQL está disponible, queda Fallida. |
+| 2 | No se pudo confirmar el inicio o cierre de auditoría; revisar el ID informado. |
+
+En 6.2 no se implementaron reintentos ni recuperación; se añadieron en 6.3, descrita abajo. La programación sigue pendiente.
+Tampoco se reconstruyó el historial de ejecuciones anteriores a conectar el lanzador.
+
+### Pruebas de 6.2
+
+Desde Windows PowerShell:
+
+```powershell
+powershell.exe -NoProfile -File .\ssis\probar-registro.ps1
+```
+
+Pasaron 16 comprobaciones: actualización real, estado EnCurso observable mientras corre,
+una fila por intento, fin/código/duración, asociación de GUID/tipo/paquete/origen, validación
+sin filas ni cambios de datos, rechazo de la carga inicial con error concreto registrado,
+datos de negocio intactos tras el rechazo, depuración de secretos, rechazo si no hay SQL
+para el inicio y SHA-256 de ambos paquetes sin modificaciones por credenciales.
+
+La prueba del fallo de registro usa un puerto local reservado sin escucha y un directorio
+temporal con contraseña falsa; no detiene SQL ni cambia .env real. Se limpia al terminar.
+Las filas de Origen=Prueba se conservan porque corresponden a ejecuciones reales de SSIS,
+incluidos fallos provocados; no son registros ficticios creados con SQL.
+
+Se volvió a ejecutar el arnés SCD con el lanzador integrado. Usa Origen=Prueba y mantiene
+la limpieza de sus registros de negocio. La programación sigue pendiente; los reintentos se describen abajo.
+
+
+## 6.3 Reintentos y recuperación
+
+Preparar o actualizar los procedimientos desde WSL (conserva los registros existentes):
+
+```bash
+bash proyecto.sh iniciar
+bash proyecto.sh preparar-recuperacion
+```
+
+Desde Windows PowerShell 5.1 x64, ejecutar el supervisor:
+
+```powershell
+powershell.exe -NoProfile -File .\ssis\orquestar.ps1
+# Solo conciliar cierres pendientes; nunca ejecuta SSIS:
+powershell.exe -NoProfile -File .\ssis\orquestar.ps1 -Recuperar
+# Opcional: dos intentos, con tres segundos entre ellos:
+powershell.exe -NoProfile -File .\ssis\orquestar.ps1 -MaxIntentos 2 -EsperaSegundos 3
+```
+
+El modo normal actualiza el DW. Tiene hasta tres intentos, cinco segundos entre intentos
+y un máximo de 120 segundos por trabajador. Los parámetros admiten 1–3 intentos, 1–30
+segundos de espera y 30–300 segundos de tiempo máximo. Cada intento recibe un EjecucionID
+distinto; todos comparten ProcesoID y tienen Intento consecutivo. Los registros antiguos
+conservan sus resultados y reciben su propio ProcesoID e Intento=1.
+
+Solo se repite una actualización con error transitorio y resultado fallido confirmado,
+o cuando se sabe que SSIS todavía no se ejecutó. Errores de contraseña, configuración y
+reglas de negocio detienen el proceso. Con -Inicial se permite siempre un solo intento;
+en el DW ya cargado se rechaza, como antes. ejecutar.ps1 sigue disponible como trabajador
+de un solo intento, y conserva -Actualizar, -Validar y -Origen.
+
+### Cómo sabe si ya se publicó
+
+El trabajador establece su ID en SESSION_CONTEXT, en memoria, sin modificar el .dtsx.
+Los publicadores insertan etl.Publicaciones dentro de la misma transacción que publica
+dimensiones y hechos. Si se pierde la respuesta después del COMMIT, la confirmación
+permite cerrar la auditoría como Correcta sin volver a cargar datos. El procedimiento
+de confirmación requiere una transacción y un registro EnCurso del mismo tipo.
+Las pruebas SQL antiguas sin contexto de ejecución siguen funcionando sin insertar marcadores.
+
+Antes de conectar a SQL se escribe un archivo por intento en tmp/ejecuciones, excluido de
+Git. Contiene IDs, equipo, PID y hora de inicio del proceso, fases y mensajes depurados;
+no contiene la contraseña. Las actualizaciones del archivo son atómicas. Conservar esta
+carpeta si quedan cierres pendientes. Si falta .env o no se puede escribir el archivo,
+la carga no se inicia.
+
+Al recuperar, primero se comprueba que el proceso original haya terminado, usando PID
+y su hora de inicio. Un proceso vivo no se considera abandonado por ser antiguo. También
+se comprueba el bloqueo SQL que comparten las cargas: una sesión que todavía trabaja no
+se cierra. Si existe una confirmación, queda Correcta; si ya existe un resultado terminal
+SQL se conserva exactamente; si se conoce el fallo, se registra Fallida; si no se conoce
+el resultado ni hay publicación, queda Interrumpida. Recuperar no ejecuta paquetes.
+
+Si otra sesión conserva el bloqueo SQL, el error original se informa y el cierre se difiere; recuperar cuando termine esa sesión. Se desactiva el pool OLEDB del trabajador para que no retenga su propio bloqueo al desechar el paquete.
+
+Si SQL no está disponible después de una posible ejecución, se devuelve 2 y se detienen
+los reintentos de ETL. Cuando vuelva SQL, ejecutar -Recuperar. Un error previo a ejecutar
+SSIS puede dejar un registro local pendiente y permitir otro intento; se concilia después
+con -Recuperar. El código 0 indica carga confirmada, 1 un fallo confirmado y 2 una situación
+pendiente o imposibilidad de iniciar/recuperar. Consultar también ver-ejecuciones.
+
+El archivo supervisor.lock evita dos supervisores locales simultáneos; Windows libera
+su candado al terminar el proceso. Los archivos corruptos, de otro equipo o con un proceso
+que no puede comprobarse bloquean nuevas cargas para que se revisen. No se adivina el
+resultado de filas antiguas EnCurso sin archivo local: requieren revisión manual. Esta
+solución supone un solo equipo Windows ejecutor; no coordina varios equipos por OneDrive.
+Los datos de origen deben estar estables durante la extracción, como en las cargas anteriores.
+
+### Pruebas de 6.3
+
+```powershell
+powershell.exe -NoProfile -File .\ssis\probar-recuperacion.ps1
+```
+
+Pasaron las 14 comprobaciones del arnés. Comprueba interrupciones, repetición de la recuperación, procesos vivos y PID
+reutilizados, huella de datos sin cambios durante recuperación, clasificación de errores,
+rechazo de reintentar la carga inicial, agotamiento de dos intentos sin conexión y éxito
+del segundo intento cuando vuelve la conexión. Usa un puerto propio reservado sin escucha
+para simular la indisponibilidad: no detiene el servidor. También interrumpe un trabajador
+propio después de publicar y antes de cerrar la auditoría, y comprueba su recuperación
+desde la confirmación transaccional sin otra publicación. No termina procesos ajenos.
+
+Las pruebas conservan auditoría con Origen=Prueba. Dos casos crean registros sintéticos
+de procesos abandonados; los demás corresponden a trabajadores reales. El directorio
+temporal está dentro de tmp y se elimina al terminar; una copia temporal de .env usada
+para restablecer la conexión nunca se agrega a Git. La prueba no cambia datos del origen.
+
+Archivos principales: ssis/orquestar.ps1 supervisa; ssis/ejecutar.ps1 ejecuta; ssis/registro.ps1
+comparte registro y recuperación; sql/11-registro-ejecuciones.sql agrupa los intentos;
+sql/13-recuperacion.sql confirma publicaciones; sql/06-etl-inicial.sql y
+sql/09-actualizar-scd.sql escriben esa confirmación al publicar.
+
+Al terminar 6.3 aún no se había creado una tarea programada. La siguiente sección documenta
+la instalación de 6.4; queda 6.5 para la comprobación integral de la automatización.
+
+Validación al terminar 6.3: 14 comprobaciones de recuperación, 16 del lanzador, 12 del registro SQL y 17 SCD aprobadas. verificar-scd confirmó los datos originales; quedaron cero ejecuciones EnCurso y cero archivos pendientes. Los paquetes .dtsx conservaron su SHA-256.
+
+
+## 6.4 Ejecución periódica en Windows
+
+La tarea **PRY3-BikeStoresDW-Actualizar** está instalada para el usuario Windows de esta
+instalación, con un intervalo de **60 minutos**, sin caducidad. Esta frecuencia es una
+decisión configurable del proyecto. La primera ejecución automática queda una hora
+después de instalarla; pedir una ejecución manual no cambia el horario.
+
+En Windows PowerShell 5.1 x64, desde la raíz:
+
+```powershell
+# Consultar estado, última ejecución/resultado y próxima ejecución:
+powershell.exe -NoProfile -File .\ssis\programar.ps1 -Accion Estado
+# Solicitar una ejecución al Programador (no espera a que termine):
+powershell.exe -NoProfile -File .\ssis\programar.ps1 -Accion Ejecutar
+# Instalar en otro equipo o cambiar la frecuencia, por ejemplo cada 30 minutos:
+powershell.exe -NoProfile -File .\ssis\programar.ps1 -CadaMinutos 30
+# Dejar de iniciar nuevas cargas; no cancela la que esté en curso:
+powershell.exe -NoProfile -File .\ssis\programar.ps1 -Accion Desactivar
+# Reactivar con la frecuencia deseada (reinstala la misma tarea):
+powershell.exe -NoProfile -File .\ssis\programar.ps1 -CadaMinutos 60
+# Quitar solamente esta tarea; conserva datos, paquetes e historial:
+powershell.exe -NoProfile -File .\ssis\programar.ps1 -Accion Eliminar
+```
+
+El intervalo permitido es 15–1440 minutos. Instalar otra vez actualiza la misma tarea;
+no crea copias. Si hay una tarea con ese nombre que pertenece a otra ubicación, el script
+la rechaza. Tampoco cambia/elimina la tarea mientras esté ejecutándose. Si se mueve la
+carpeta, eliminar la tarea desde la ubicación anterior antes de volver a instalarla.
+
+### Recorrido de una ejecución
+
+1. Windows abre ejecutar-programado.ps1 con PowerShell 5.1 x64, sin ventana y con la raíz
+   del proyecto como directorio de trabajo. Las rutas con espacios quedan entre comillas.
+2. El script abre una sesión en la distribución WSL predeterminada con el usuario Linux
+   root, el mismo que se utilizó para preparar Docker. Convierte la ruta con wslpath y
+   ejecuta bash proyecto.sh iniciar. Se espera a que SQL y las bases estén disponibles;
+   esto no vuelve a importar BikeStores ni reinstala el modelo.
+3. Mantiene esa sesión WSL abierta mientras llama orquestar.ps1 -Origen Programador.
+   El supervisor conserva los reintentos, bloqueo y recuperación de 6.3. Cada intento
+   queda asociado a su proceso en etl.Ejecuciones y a su confirmación en etl.Publicaciones.
+4. Guarda la salida depurada y el código final en tmp/programador/*.log, y cierra su
+   sesión WSL. El código se devuelve al Programador de tareas.
+
+La entrada estándar mantiene viva la sesión Linux y la libera al finalizar; hay además
+un límite de veinte minutos. No se instala un servicio que mantenga WSL permanentemente
+encendido, ni se detiene el contenedor al terminar. WSL conserva su comportamiento normal
+de apagado cuando no quedan sesiones activas.
+
+La preparación tiene límite de 360 segundos y el supervisor de 480 segundos. La tarea
+completa tiene límite de veinte minutos. Windows usa IgnoreNew: omite un inicio si esa
+tarea sigue corriendo. No se configuran reintentos en Windows; el supervisor es quien
+decide cuándo repetir una carga. Su candado también protege contra supervisores manuales.
+Si se corta Windows o se cancela por fuerza, se aplica la recuperación de 6.3 en la próxima
+ejecución; el resultado incierto no se convierte en una carga correcta sin confirmación.
+
+### Sesión y requisitos
+
+La tarea usa Interactive y Limited: requiere que **tu sesión de Windows esté abierta**,
+aunque puede estar bloqueada. El equipo debe estar encendido y activo. No guarda tu
+contraseña Windows, no usa SYSTEM y no requiere ejecutar SSIS como administrador.
+El usuario necesita acceso a su distribución WSL, Docker y los archivos locales de OneDrive.
+Si se cierra sesión o se apaga/suspende el equipo no se garantiza una carga en ese instante;
+StartWhenAvailable permite ejecutar un inicio omitido cuando Windows pueda hacerlo.
+
+La contraseña SQL se obtiene de .env al ejecutar, no de la definición de la tarea. Los logs
+y archivos locales están excluidos de Git por tmp/. Si WSL/Docker no pueden arrancar, queda
+un log local con código 2; todavía no se crea un intento SSIS porque este no se inició.
+Los registros Programador corresponden a actualizaciones reales; no se marcan Prueba solo
+porque se hayan solicitado para comprobar el job.
+
+En Estado, Resultado=0 indica que la última ejecución terminó correctamente. Los valores
+267009 y 267011 significan, respectivamente, en ejecución y todavía no ejecutada; no son
+fallos de SSIS. Los códigos finales 1 y 2 tienen los significados de 6.3. El estado Ready
+solo indica que la tarea está disponible para el próximo disparo, no que ya haya cargado.
+
+### Verificación de 6.4
+
+```powershell
+# Seis comprobaciones de definición, sin ejecutar ETL:
+powershell.exe -NoProfile -File .\ssis\probar-programacion.ps1
+# Añadir una ejecución real desde el Programador y contrastarla con SQL:
+powershell.exe -NoProfile -File .\ssis\probar-programacion.ps1 -Ejecutar
+```
+
+Se comprobó el arranque real con WSL/SQL inicialmente apagados. El log confirmó preparación,
+SSIS Success y código 0. La prueba comprueba también rutas, intervalo sin caducidad,
+sesión/privilegios, exclusión de instancias, límite y ausencia de contraseñas en la definición.
+La opción -Ejecutar verifica además el código final, el log sin secretos y los intentos
+SQL cerrados con Origen=Programador y confirmación transaccional. No altera datos del origen.
+
+Archivos añadidos: ssis/programar.ps1 administra la tarea, ssis/ejecutar-programado.ps1
+prepara Linux y llama al supervisor, y ssis/probar-programacion.ps1 comprueba la instalación.
+Al terminar 6.4 faltaba comprobar el disparo por horario y el flujo completo
+con errores y recuperación bajo el Programador; la sección 6.5 documenta esa prueba completada. Las ejecuciones solicitadas con
+Start-ScheduledTask en 6.4 comprueban la acción real, no sustituyen esa prueba por horario.
+
+Referencia del mecanismo: [disparadores periódicos](https://learn.microsoft.com/en-us/powershell/module/scheduledtasks/new-scheduledtasktrigger)
+y [configuración de instancias y límites](https://learn.microsoft.com/en-us/powershell/module/scheduledtasks/new-scheduledtasksettingsset).
+
+Resultado de 6.4: pasaron las 11 comprobaciones con ejecución real. Se observaron dos ejecuciones solicitadas al Programador con SSIS Success y resultado Windows 0, y la reinstalación mantuvo una única tarea horaria Ready. Las ejecuciones conservan Origen=Programador y confirmación SQL; no se hizo todavía la prueba de disparo por horario de 6.5.
+
+
+## 6.5 Automatización completa comprobada
+
+La tarea 6 queda completada. Pasaron **26 comprobaciones** en cinco disparos
+iniciados por el horario de Windows. El arnés no usa Start-ScheduledTask. Cambia
+temporalmente el disparador de la tarea de esta carpeta a una hora veinte segundos
+en el futuro, observa su ejecución y restaura la definición original al terminar.
+
+Desde Windows PowerShell 5.1 x64:
+
+```powershell
+powershell.exe -NoProfile -File .\ssis\probar-automatizacion.ps1
+```
+
+Requiere la tarea instalada, habilitada y sin una ejecución en curso. Mantener abierta
+la sesión Windows y no iniciar otras cargas ni cambiar datos del origen mientras corre.
+La prueba tarda varios minutos. Conserva WSL activo durante las comprobaciones SQL y
+no cambia .env, los paquetes, los procedimientos ni los datos del origen.
+
+| Disparo | Comportamiento comprobado | Resultado Windows |
+| --- | --- | --- |
+| Normal | SSIS publica una vez; auditoría Correcta y Origen=Programador | 0 |
+| Bloqueo | Otra sesión retiene el candado SQL; SSIS rechaza la carga; no publica ni modifica negocio | 2, cierre pendiente |
+| RecuperarFallo | El siguiente horario cierra la fila anterior como Fallida con su error original y hace una actualización normal | 0 |
+| Interrupcion | Se interrumpe únicamente el trabajador de la prueba después del COMMIT, reteniendo el cierre de auditoría | 2, cierre pendiente |
+| RecuperarCierre | El siguiente horario reconoce la publicación anterior, cierra su auditoría como Correcta y realiza su actualización normal | 0 |
+
+En la interrupción, el arnés identifica el trabajador mediante su archivo nuevo, equipo,
+PID y hora de inicio. Retiene un bloqueo de actualización en su fila de auditoría para
+alcanzar el punto posterior al COMMIT, finaliza solo ese trabajador y libera el bloqueo.
+No termina procesos ajenos ni detiene SQL. La marca de publicación del intento interrumpido
+sigue siendo una sola y su FinUtc recuperado coincide con el PublicadoUtc original.
+La actualización normal del siguiente horario tiene su propio ID y su propia publicación;
+no se confunde con repetir el intento anterior.
+
+Se comparan huellas SHA-256 de las nueve tablas BikeStores y de las seis dimensiones y
+dos hechos del DW. Para las actualizaciones correctas se excluye CapturadoEn del inventario,
+que cambia al volver a capturar el mismo día; cantidades, claves y demás datos de negocio
+se conservan. Las pruebas de 6.3 ya comprueban que recuperar solo metadatos no cambia el
+lote publicado. Al terminar estas cinco fases no quedaron archivos pendientes ni filas
+EnCurso, y ambos .dtsx conservaron su SHA-256. Ejecutar fuera del cambio de día para que
+la incorporación legítima de una nueva captura diaria no altere la comparación.
+
+La configuración original se exporta antes de tocar el disparador y se restaura en finally,
+incluso ante errores de la prueba. También se liberan bloqueos y la sesión WSL propia.
+Los archivos de evidencia se conservan en tmp/automatizacion_<GUID>/:
+tarea-original.xml y resultado.json. Los logs de cada disparo permanecen en tmp/programador/.
+Todo está excluido de Git; no contiene la contraseña SQL. Si Windows termina por fuerza el
+arnés y no ejecuta finally, usar tarea-original.xml para restaurar la tarea con
+Register-ScheduledTask -TaskName PRY3-BikeStoresDW-Actualizar -TaskPath '\' -Xml
+(Get-Content -LiteralPath <ruta-del-xml> -Raw) -Force, y revisar los intentos pendientes
+con orquestar.ps1 -Recuperar. No eliminar archivos pendientes para ocultar una interrupción.
+
+Ejecuciones observadas (horas con el desplazamiento de zona de Windows):
+
+| Fase | Hora prevista | Hora real | ProcesoID | Código |
+| --- | --- | --- | --- | --- |
+| Normal | 2026-12-02T20:38:29.5025024-06:00 | 2026-12-02T20:38:29.0000000-06:00 | 34162f59-f8fd-4c23-b375-c3480f4e60ed | 0 |
+| Bloqueo | 2026-12-02T20:39:19.9661338-06:00 | 2026-12-02T20:39:19.0000000-06:00 | d801908f-24b4-49f4-a8e0-77e0c9bde577 | 2 |
+| RecuperarFallo | 2026-12-02T20:39:53.3865072-06:00 | 2026-12-02T20:39:53.0000000-06:00 | 39ed2a9c-b3e8-4629-a164-4e269816c392 | 0 |
+| Interrupcion | 2026-12-02T20:40:34.9585733-06:00 | 2026-12-02T20:40:34.0000000-06:00 | ee4587df-a91d-43a3-be28-ec72214403f6 | 2 |
+| RecuperarCierre | 2026-12-02T20:41:35.9048477-06:00 | 2026-12-02T20:41:35.0000000-06:00 | 01aaac3f-2bc2-406b-a82f-154c71f61e5d | 0 |
+
+Evidencia de esta comprobación: tmp/automatizacion_cac67d3ab20e44b195a7604a495ca55c/resultado.json.
+El horario original de una hora quedó restaurado y la tarea habilitada para continuar.
+La programación requiere sesión Windows abierta, como se explicó en 6.4; esta prueba no
+la convierte en un servicio que ejecute con la sesión cerrada.
+
+La siguiente tarea es **7: crear y publicar el cubo SSAS**. Después siguen los dashboards
+de Power BI y la validación final de indicadores y demostración. El proyecto completo
+todavía no está terminado.
+
+Verificación final tras 6.5: verificar-scd aprobó las seis dimensiones, dos hechos, once relaciones y dos dimensiones SCD2. Se conservaron las 4722 líneas originales, las 7078 unidades vendidas y el neto 7689116.5576; inventario actual con 939 filas y 13511 unidades. La tarea quedó Ready, habilitada, con intervalo PT1H y último resultado 0.

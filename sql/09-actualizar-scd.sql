@@ -211,6 +211,8 @@ BEGIN
         WHERE NOT EXISTS (SELECT 1 FROM dw.FactInventario f WHERE f.FechaKey=@FechaKey AND f.TiendaKey=t.TiendaKey AND f.ProductoID=s.ProductoID);
         UPDATE etl.ControlActualizacion SET Publicada=1;
         EXEC etl.usp_VerificarActualizacion;
+        IF OBJECT_ID(N'etl.usp_ConfirmarPublicacion',N'P') IS NOT NULL
+            EXEC etl.usp_ConfirmarPublicacion @TipoCarga=N'Actualizacion',@FechaCaptura=@Fecha;
         COMMIT TRANSACTION;
         EXEC sys.sp_releaseapplock @Resource=N'BikeStoresDW.CargaInicial',@LockOwner=N'Session';
     END TRY

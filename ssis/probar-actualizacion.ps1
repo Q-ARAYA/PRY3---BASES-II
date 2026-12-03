@@ -2,6 +2,7 @@
 # Ejecutar con Windows PowerShell 5.1 x64. No modifica clientes/productos originales.
 param([string]$Raiz = (Split-Path $PSScriptRoot -Parent))
 $ErrorActionPreference='Stop'
+[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false)
 if ($PSVersionTable.PSEdition -ne 'Desktop') { throw 'Usar powershell.exe 5.1 x64.' }
 $valores=@{}
 Get-Content -LiteralPath (Join-Path $Raiz '.env') | ForEach-Object {
@@ -30,13 +31,22 @@ function Comprobar([bool]$condicion,[string]$mensaje) {
     Write-Output ('OK: '+$mensaje)
 }
 function Paquete([string]$FalloEsperado='') {
-    # PowerShell 5.1 convierte stderr nativo en ErrorRecord; capturarlo sin abortar el arnés.
-    $preferencia=$ErrorActionPreference
+    # Capturar stdout/stderr crudos evita que PowerShell reformatee y parta el error.
+    $info=New-Object Diagnostics.ProcessStartInfo
+    $info.FileName="$env:windir\System32\WindowsPowerShell\v1.0\powershell.exe"
+    $info.Arguments='-NoProfile -ExecutionPolicy Bypass -File "'+(Join-Path $Raiz 'ssis\ejecutar.ps1')+'" -Actualizar -Origen Prueba'
+    $info.UseShellExecute=$false; $info.CreateNoWindow=$true
+    $info.RedirectStandardOutput=$true; $info.RedirectStandardError=$true
+    $info.StandardOutputEncoding=[Text.UTF8Encoding]::new($false)
+    $info.StandardErrorEncoding=[Text.UTF8Encoding]::new($false)
+    $p=New-Object Diagnostics.Process; $p.StartInfo=$info
     try {
-        $ErrorActionPreference='Continue'
-        $salida=& "$env:windir\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Raiz 'ssis\ejecutar.ps1') -Actualizar 2>&1 | Out-String
-        $codigo=$LASTEXITCODE
-    } finally { $ErrorActionPreference=$preferencia }
+        [void]$p.Start()
+        $salidaTask=$p.StandardOutput.ReadToEndAsync(); $errorTask=$p.StandardError.ReadToEndAsync()
+        while(!$p.WaitForExit(200)) {}
+        $salida=$salidaTask.GetAwaiter().GetResult()+$errorTask.GetAwaiter().GetResult()
+        $codigo=$p.ExitCode
+    } finally { $p.Dispose() }
     if($FalloEsperado) {
         if($codigo -eq 0 -or $salida -notmatch [regex]::Escape($FalloEsperado)) { throw ('Fallo esperado no observado: '+$salida) }
     } elseif($codigo -ne 0) { throw $salida }
