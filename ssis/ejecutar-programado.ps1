@@ -40,6 +40,24 @@ try{
     $o=$p.StandardOutput.ReadToEndAsync();$e=$p.StandardError.ReadToEndAsync();$reloj.Restart()
     while(!$p.WaitForExit(200)){if($reloj.Elapsed.TotalSeconds -gt 480){throw 'El supervisor excedió 480 segundos; revisar los intentos pendientes.'}}
     Anotar ($o.GetAwaiter().GetResult()+$e.GetAwaiter().GetResult());$salida=$p.ExitCode
+    # SSAS solo se activa tras Publicar + Verificar; antes no altera la ejecución del ETL.
+    $archivoAS=Join-Path $ctx.Raiz '.env.ssas';$ajustesAS=@{}
+    if($salida -eq 0 -and (Test-Path -LiteralPath $archivoAS)){
+        Get-Content -LiteralPath $archivoAS|ForEach-Object {if($_ -match '^(SSAS_HABILITADO|SSAS_SERVIDOR)=(.*)$'){$ajustesAS[$matches[1]]=$matches[2]}}
+        if($ajustesAS.SSAS_HABILITADO -eq '1'){
+            $servidorAS=$ajustesAS.SSAS_SERVIDOR
+            $coincideAS=[regex]::Match($servidorAS,'^localhost:([1-9][0-9]{0,4})$')
+            if(!$coincideAS.Success -or [int]$coincideAS.Groups[1].Value -gt 65535){throw 'SSAS_SERVIDOR debe ser un puerto local válido, por ejemplo localhost:2384.'}
+            $p.Dispose();$p=$null
+            Anotar 'ETL correcto. Procesando y verificando el cubo SSAS.'
+            $argsAS='-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "'+(Join-Path $ctx.Raiz 'ssas\cubo.ps1')+'" -Accion Procesar -Servidor '+$servidorAS
+            $p=ProcesoOculto "$env:windir\System32\WindowsPowerShell\v1.0\powershell.exe" $argsAS
+            $o=$p.StandardOutput.ReadToEndAsync();$e=$p.StandardError.ReadToEndAsync();$reloj.Restart()
+            while(!$p.WaitForExit(200)){if($reloj.Elapsed.TotalSeconds -gt 300){throw 'Procesar/verificar el cubo excedió 300 segundos.'}}
+            Anotar ($o.GetAwaiter().GetResult()+$e.GetAwaiter().GetResult());$salida=$p.ExitCode
+            if($salida -ne 0){Anotar 'El ETL terminó correctamente, pero falló el cubo. Revisar SSAS antes de consultar su última versión.'}
+        }
+    }
 }catch{Anotar ('ERROR: '+$_.Exception.Message);$salida=2}
 finally{
     if($p){if(!$p.HasExited){$p.Kill();$p.WaitForExit()};$p.Dispose()}

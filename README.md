@@ -10,7 +10,7 @@ Proyecto independiente de WideWorldImporters y de los nodos del Proyecto 2.
 - SSIS 2022 Developer en Windows para las transformaciones y cargas. Paquete generado con el SDK de Microsoft; Visual Studio con su extensión SSIS permite editarlo gráficamente.
 - Ejecución programada del ETL: Programador de tareas de Windows, cada hora, con SSIS Windows y SQL en Linux.
   SQL Server Agent en Linux admite trabajos T-SQL, pero no el subsistema SSIS.
-- SSAS en Windows para publicar y procesar el cubo; pendiente de instalación y configuración.
+- SSAS 2022 Developer multidimensional instalado en Windows; cubo Ventas publicado y procesado en localhost:2384.
 - Power BI Desktop en Windows, conectado al DW, para ambos dashboards.
 
 No se sustituirá SSIS por un ETL solo en SQL sin acordarlo primero.
@@ -25,7 +25,7 @@ Modelo dimensional instalado y verificado en BikeStoresDW (01/12/2026).
 Carga inicial real completada mediante SSIS con resultado Success (01/12/2026, hora de Costa Rica).
 El DW contiene dimensiones y hechos de BikeStores, además del cliente técnico 0.
 Actualización SCD1/SCD2 implementada y ejecutada con SSIS (02/12/2026).
-Job registrado y validado por horario con fallos y recuperación (tarea 6 completa). Pendientes el cubo y los dashboards.
+Job registrado y validado por horario con fallos y recuperación (tarea 6 completa). Cubo SSAS publicado, procesado y contrastado contra SQL (tarea 7 completa). Pendientes los dashboards y la validación final.
 
 ## Estructura
 
@@ -33,7 +33,8 @@ Job registrado y validado por horario con fallos y recuperación (tarea 6 comple
 - proyecto.sh: comandos de uso desde WSL.
 - sql/: 00-inicio.sql prepara el DW, 01-bikestores.sql importa el origen y 02-verificar-origen.sql comprueba sus datos.
 - ssis/: CargaInicial.dtsx, Actualizacion.dtsx, generador, lanzador y prueba integral; paquetes sin contraseñas guardadas.
-- README.md: arranque, diseño y tareas. SSAS y Power BI se añadirán en sus tareas.
+- ssas/: modelo multidimensional, definición XMLA, instalador, publicación/procesamiento y consultas MDX.
+- README.md: arranque, diseño y tareas. Power BI se añadirá en su tarea.
 
 ## Arranque desde WSL
 
@@ -76,7 +77,7 @@ Para enviar consultas: `bash proyecto.sh sql < sql/00-inicio.sql`.
 4. [x] Ejecutar la carga inicial en SSIS: paquete Success, conteos y totales contrastados con BikeStores.
 5. [x] Implementar SCD1/SCD2; 17 comprobaciones SSIS, dos pruebas de rollback y doce de integridad aprobadas.
 6. [x] Crear el orquestador/job, registros de ejecución y recuperación ante fallos. Subtareas 6.1 a 6.5 completadas.
-7. [ ] Crear y publicar el cubo en SSAS.
+7. [x] Crear y publicar el cubo en SSAS: 25 comprobaciones de definición/permisos, 17 MDX/SQL y 11 del job integrado aprobadas.
 8. [ ] Crear los dashboards de ventas e inventario conectados al DW.
 9. [ ] Validar indicadores contra BikeStores y preparar la demostración.
 
@@ -552,7 +553,7 @@ Estado final sin fixtures: 1446 filas de DimCliente (incluye el técnico), 321 p
 correspondientes a dos capturas de 939 registros (01 y 02/12/2026); la última tiene 13511 unidades.
 Los importes siguen en bruto 8578988.8800, descuento 889872.3224 y neto 7689116.5576.
 
-La tarea 6 está completa: programación, registro, reintentos y recuperación comprobados. Sigue la tarea 7: el cubo SSAS.
+Las tareas 6 y 7 están completas: automatización y cubo SSAS comprobados. Sigue la tarea 8: dashboards.
 
 ## Tarea 6: orquestación, dividida en subtareas
 
@@ -980,8 +981,163 @@ El horario original de una hora quedó restaurado y la tarea habilitada para con
 La programación requiere sesión Windows abierta, como se explicó en 6.4; esta prueba no
 la convierte en un servicio que ejecute con la sesión cerrada.
 
-La siguiente tarea es **7: crear y publicar el cubo SSAS**. Después siguen los dashboards
-de Power BI y la validación final de indicadores y demostración. El proyecto completo
-todavía no está terminado.
+El cubo SSAS de la tarea 7 se documenta a continuación. Quedan los dashboards de Power BI
+y la validación final de indicadores y demostración; el proyecto completo todavía no está terminado.
 
 Verificación final tras 6.5: verificar-scd aprobó las seis dimensiones, dos hechos, once relaciones y dos dimensiones SCD2. Se conservaron las 4722 líneas originales, las 7078 unidades vendidas y el neto 7689116.5576; inventario actual con 939 filas y 13511 unidades. La tarea quedó Ready, habilitada, con intervalo PT1H y último resultado 0.
+
+
+## Tarea 7: cubo SSAS de ventas completado
+
+El cubo está **publicado, procesado y verificado realmente** en SQL Server Analysis Services
+2022 Developer, en modo multidimensional. La definición local no contiene contraseñas.
+
+| Conexión | Valor |
+| --- | --- |
+| Tipo de servidor en SSMS | Analysis Services |
+| Servidor | localhost:2384 |
+| Autenticación | Windows, usuario autorizado por la instalación |
+| Instancia / servicio | BIKESTORES / MSOLAP$BIKESTORES, inicio automático |
+| Base multidimensional | BikeStoresOLAP |
+| Cubo | Ventas |
+| Origen relacional | BikeStoresDW, SQL Server Linux en localhost,1436 |
+
+No confundir Analysis Services con Database Engine. Para explorar el cubo en SSMS,
+conectar al primero, abrir BikeStoresOLAP y el cubo Ventas. consultas.mdx contiene
+ejemplos para totales, categorías, tiendas, calendario y ventas sin fecha de envío.
+Cada consulta se ejecuta por separado en una ventana MDX, no en T-SQL.
+
+- [x] 7.1 Modelo AMO y XMLA sin contraseñas, con pruebas locales.
+- [x] 7.2 SSAS 2022 Developer instalado y servicio iniciado en modo multidimensional.
+- [x] 7.3 Publicación y procesamiento completo del cubo Ventas; republicación comprobada.
+- [x] 7.4 Consultas MDX contrastadas contra SQL, con evidencia real.
+- [x] 7.5 Procesamiento después del ETL activado y ejecución integrada desde el Programador comprobada con resultado 0.
+
+### Dimensiones y medidas
+
+Las seis dimensiones base son Cliente, Producto, Tienda, Empleado, Orden y Fecha.
+Fecha se usa con tres roles: Fecha Orden, Fecha Requerida y Fecha Envio. El cubo tiene
+ocho dimensiones de uso. El calendario permite Año -> Mes -> Fecha, ordenado por clave;
+Producto permite categoría y marca hasta producto. Estado es un atributo de Orden.
+
+| Medida | Agregación |
+| --- | --- |
+| Unidades Vendidas | SUM(Cantidad), origen y medida BigInt |
+| Ventas Brutas | SUM(ImporteBruto), Currency de cuatro decimales |
+| Descuentos | SUM(ImporteDescuento), Currency de cuatro decimales |
+| Ventas Netas | SUM(ImporteNeto), Currency de cuatro decimales |
+| Lineas Venta | COUNT(VentaKey) |
+| Ordenes | DISTINCTCOUNT(OrdenKey), en su propio grupo de medidas |
+
+Ordenes es el equivalente operativo de facturas documentado para BikeStores; no es un
+conteo de líneas ni supone una factura fiscal. El total contempla todos los estados;
+filtrar Completada cambia ese alcance. No se impone un símbolo de moneda al origen.
+
+Cliente y Producto se relacionan por claves sustitutas de versión SCD2, sin filtrar a
+EsActual=1. Sus IDs naturales permiten agrupar versiones sin redirigir ventas históricas.
+Los envíos nulos se conservan en Sin fecha; no se sustituyen por fechas inventadas.
+Una clave no nula inexistente debe detener el procesamiento. FactInventario permanece
+en el DW para su dashboard; no se suma el inventario de varias capturas como venta.
+
+### Archivos y comandos
+
+- modelo.cs: modelo generado con AMO, dimensiones, relaciones, jerarquías y medidas.
+- BikeStoresOLAP.xmla: definición multidimensional MOLAP sin contraseñas.
+- cubo.ps1: generación, preparación del lector, publicación, procesamiento y verificación.
+- instalar.ps1: instalación administrativa de Analysis Services, con firma Microsoft verificada.
+- probar-modelo.ps1: comprobaciones de definición y permisos del lector.
+- consultas.mdx: ejemplos para SSMS.
+
+Primero mantener SQL en Linux disponible durante la operación. Desde WSL:
+
+```bash
+bash proyecto.sh iniciar
+```
+
+Desde Windows PowerShell 5.1 x64 normal, en la raíz:
+
+```powershell
+# Solo generar/validar la definición, sin publicar:
+powershell.exe -NoProfile -File .\ssas\cubo.ps1 -Accion Generar
+powershell.exe -NoProfile -File .\ssas\probar-modelo.ps1 -ProbarLectura
+
+# Publicar o reemplazar exclusivamente el modelo propio y procesarlo:
+powershell.exe -NoProfile -File .\ssas\cubo.ps1 -Accion Publicar
+
+# Actualizar la copia MOLAP desde el DW y verificarla:
+powershell.exe -NoProfile -File .\ssas\cubo.ps1 -Accion Procesar
+
+# Consultar/contrastar el cubo ya procesado, sin volver a procesarlo:
+powershell.exe -NoProfile -File .\ssas\cubo.ps1 -Accion Verificar
+```
+
+La publicación valida la marca de propiedad antes de reemplazar una base existente.
+Crear y procesar se envían en un único Batch XMLA con Transaction=true: un fallo del lote
+revierte esa publicación. Se reconecta después para consultar los metadatos confirmados.
+AMO devuelve la anotación de propiedad como nodo XML; se compara su texto, no el objeto.
+Los tipos de origen y agregación de las sumas coinciden, como exige SSAS.
+
+El procesamiento mantiene el mismo bloqueo SQL de las cargas para evitar cambios del DW
+durante su lectura. Si otra carga tiene el recurso, se informa el conflicto. Generar solo
+lee esquemas y exporta el XMLA local. El script no modifica datos de negocio del DW.
+
+### Credenciales e integración horaria
+
+SSAS utiliza el login bikestores_ssas con SELECT sobre el esquema dw; no almacena sa en
+su origen de datos. Se comprobó que el lector puede consultar los hechos, no es sysadmin,
+no puede escribir en dw ni consultar etl.Ejecuciones. La contraseña se genera localmente
+en .env.ssas, excluido de Git, y se incorpora al XMLA solo en memoria al publicar.
+El servidor conserva su configuración de conexión; el XMLA versionado no contiene secretos.
+
+Después de Publicar y Verificar correctamente se escribe SSAS_HABILITADO=1 y
+SSAS_SERVIDOR=localhost:2384 en .env.ssas. El job horario ejecuta SSIS primero y procesa
+SSAS solo si el ETL termina correctamente. Su log distingue un error del cubo de un ETL
+correcto. La sesión WSL permanece abierta hasta terminar ambas etapas. Hay un límite
+adicional de 300 segundos para SSAS y se conserva el límite global de veinte minutos.
+Para desactivar solo la etapa del cubo, cambiar SSAS_HABILITADO a 0, sin borrar la contraseña.
+
+El job requiere sesión Windows abierta, como antes. Se probó una ejecución solicitada
+al Programador con SSIS Success, procesamiento/verificación de SSAS y Fin. Codigo=0.
+Las interrupciones generales del equipo o la sesión requieren el tratamiento descrito
+en la automatización; esta prueba no garantiza ejecución con Windows apagado.
+
+### Evidencia y resultados
+
+- 25 comprobaciones locales/de permisos: 22 del modelo y 3 del lector SQL.
+- 17 comprobaciones MDX/SQL: seis totales, tres roles de fecha, envíos sin fecha, tiendas
+  y seis desgloses adicionales (categoría, marca, producto natural, cliente por versión,
+  empleado y estado de orden). Se comparan ventas, unidades y órdenes en esos desgloses.
+- 11 comprobaciones del job integrado: inicio real desde el Programador, código 0,
+  auditoría Programador y confirmación de publicación, además de su configuración.
+
+| Indicador contrastado | Valor |
+| --- | ---: |
+| Unidades vendidas | 7078 |
+| Ventas brutas | 8578988.8800 |
+| Descuentos | 889872.3224 |
+| Ventas netas | 7689116.5576 |
+| Líneas | 4722 |
+| Órdenes distintas | 1615 |
+
+Los archivos locales tmp/ssas/instalacion.json y tmp/ssas/verificacion.json registran
+el resultado real. Los logs del job están en tmp/programador/. Estas evidencias quedan
+fuera de Git. No se reconstruye ni se inventa una ejecución histórica del cubo.
+
+Para instalar en otro equipo, usar Windows PowerShell 5.1 x64 como administrador:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\ssas\instalar.ps1
+```
+
+Requiere el medio SQL Server 2022 Developer en C:\SQL2022\Developer_ENU\setup.exe
+o la ruta indicada con -Medio. Instala solo Analysis Services, configura el puerto 2384,
+arranque automático y acceso del usuario Windows; no instala otro motor relacional,
+no abre reglas de firewall y no modifica SQLEXPRESS ni los contenedores. Si se usa otra
+cuenta para elevar, indicar -Administrador con la cuenta que ejecutará el proyecto.
+
+Referencias Microsoft: [instalación de Analysis Services](https://learn.microsoft.com/en-us/analysis-services/instances/install-windows/install-analysis-services),
+[objetos OLAP con AMO](https://learn.microsoft.com/en-us/analysis-services/amo/programming-amo-olap-basic-objects)
+y [tipos de datos de Analysis Services](https://learn.microsoft.com/en-us/analysis-services/multidimensional-models/olap-physical/data-types-in-analysis-services).
+
+Sigue la **tarea 8: crear los dashboards de ventas e inventario conectados al DW**.
+Después queda la validación final y la demostración de la tarea 9.

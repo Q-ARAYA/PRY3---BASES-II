@@ -1,0 +1,1304 @@
+<Create xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ObjectDefinition>
+    <Database xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500">
+      <ID>BikeStoresOLAP</ID>
+      <Name>BikeStoresOLAP</Name>
+      <Description>Cubo de ventas del Proyecto 3. Datos procedentes de BikeStoresDW en Linux.</Description>
+      <Annotations>
+        <Annotation>
+          <Name>Proyecto</Name>
+          <Value>PRY3.BikeStoresOLAP.v1</Value>
+        </Annotation>
+      </Annotations>
+      <ddl200:CompatibilityLevel>1100</ddl200:CompatibilityLevel>
+      <Language>3082</Language>
+      <Dimensions>
+        <Dimension>
+          <ID>Fecha</ID>
+          <Name>Fecha</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>ModeloDW</DataSourceViewID>
+          </Source>
+          <Type>Time</Type>
+          <UnknownMember>Visible</UnknownMember>
+          <ErrorConfiguration>
+            <KeyNotFound>ReportAndStop</KeyNotFound>
+          </ErrorConfiguration>
+          <UnknownMemberName>Sin fecha</UnknownMemberName>
+          <Attributes>
+            <Attribute>
+              <ID>Fecha</ID>
+              <Name>Fecha</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimFecha</TableID>
+                    <ColumnID>FechaKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>10</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimFecha</TableID>
+                  <ColumnID>FechaNombre</ColumnID>
+                </Source>
+              </NameColumn>
+              <Type>Date</Type>
+              <Usage>Key</Usage>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Anio</AttributeID>
+                  <Name>Anio</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>Mes</AttributeID>
+                  <Name>Mes</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+            <Attribute>
+              <ID>Anio</ID>
+              <Name>Anio</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimFecha</TableID>
+                    <ColumnID>Anio</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Years</Type>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+            <Attribute>
+              <ID>Mes</ID>
+              <Name>Mes</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimFecha</TableID>
+                    <ColumnID>AnioMes</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>10</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimFecha</TableID>
+                  <ColumnID>NombreMes</ColumnID>
+                </Source>
+              </NameColumn>
+              <Type>Months</Type>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Anio</AttributeID>
+                  <Name>Anio</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <ID>Calendario</ID>
+              <Name>Calendario</Name>
+              <Levels>
+                <Level>
+                  <ID>Anio</ID>
+                  <Name>Anio</Name>
+                  <SourceAttributeID>Anio</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Mes</ID>
+                  <Name>Mes</Name>
+                  <SourceAttributeID>Mes</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Fecha</ID>
+                  <Name>Fecha</Name>
+                  <SourceAttributeID>Fecha</SourceAttributeID>
+                </Level>
+              </Levels>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <ID>Cliente</ID>
+          <Name>Cliente</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>ModeloDW</DataSourceViewID>
+          </Source>
+          <ErrorConfiguration>
+            <KeyNotFound>ReportAndStop</KeyNotFound>
+          </ErrorConfiguration>
+          <Attributes>
+            <Attribute>
+              <ID>Cliente</ID>
+              <Name>Cliente</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimCliente</TableID>
+                    <ColumnID>ClienteKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>511</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimCliente</TableID>
+                  <ColumnID>NombreCompleto</ColumnID>
+                </Source>
+              </NameColumn>
+              <Usage>Key</Usage>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Cliente ID</AttributeID>
+                  <Name>Cliente ID</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>Version actual</AttributeID>
+                  <Name>Version actual</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>Cliente ID</ID>
+              <Name>Cliente ID</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimCliente</TableID>
+                    <ColumnID>ClienteID</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>Version actual</ID>
+              <Name>Version actual</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Boolean</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimCliente</TableID>
+                    <ColumnID>EsActual</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension>
+          <ID>Producto</ID>
+          <Name>Producto</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>ModeloDW</DataSourceViewID>
+          </Source>
+          <ErrorConfiguration>
+            <KeyNotFound>ReportAndStop</KeyNotFound>
+          </ErrorConfiguration>
+          <Attributes>
+            <Attribute>
+              <ID>Producto</ID>
+              <Name>Producto</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimProducto</TableID>
+                    <ColumnID>ProductoKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>255</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimProducto</TableID>
+                  <ColumnID>NombreProducto</ColumnID>
+                </Source>
+              </NameColumn>
+              <Usage>Key</Usage>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Producto ID</AttributeID>
+                  <Name>Producto ID</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>Marca</AttributeID>
+                  <Name>Marca</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>Categoria</AttributeID>
+                  <Name>Categoria</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>Version actual</AttributeID>
+                  <Name>Version actual</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>Producto ID</ID>
+              <Name>Producto ID</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimProducto</TableID>
+                    <ColumnID>ProductoID</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>Marca</ID>
+              <Name>Marca</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>255</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimProducto</TableID>
+                    <ColumnID>Marca</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>255</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimProducto</TableID>
+                  <ColumnID>Marca</ColumnID>
+                </Source>
+              </NameColumn>
+            </Attribute>
+            <Attribute>
+              <ID>Categoria</ID>
+              <Name>Categoria</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>255</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimProducto</TableID>
+                    <ColumnID>Categoria</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>255</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimProducto</TableID>
+                  <ColumnID>Categoria</ColumnID>
+                </Source>
+              </NameColumn>
+            </Attribute>
+            <Attribute>
+              <ID>Version actual</ID>
+              <Name>Version actual</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Boolean</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimProducto</TableID>
+                    <ColumnID>EsActual</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <ID>Por categoria</ID>
+              <Name>Por categoria</Name>
+              <Levels>
+                <Level>
+                  <ID>Categoria</ID>
+                  <Name>Categoria</Name>
+                  <SourceAttributeID>Categoria</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Producto</ID>
+                  <Name>Producto</Name>
+                  <SourceAttributeID>Producto</SourceAttributeID>
+                </Level>
+              </Levels>
+            </Hierarchy>
+            <Hierarchy>
+              <ID>Por marca</ID>
+              <Name>Por marca</Name>
+              <Levels>
+                <Level>
+                  <ID>Marca</ID>
+                  <Name>Marca</Name>
+                  <SourceAttributeID>Marca</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Producto</ID>
+                  <Name>Producto</Name>
+                  <SourceAttributeID>Producto</SourceAttributeID>
+                </Level>
+              </Levels>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <ID>Tienda</ID>
+          <Name>Tienda</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>ModeloDW</DataSourceViewID>
+          </Source>
+          <ErrorConfiguration>
+            <KeyNotFound>ReportAndStop</KeyNotFound>
+          </ErrorConfiguration>
+          <Attributes>
+            <Attribute>
+              <ID>Tienda</ID>
+              <Name>Tienda</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimTienda</TableID>
+                    <ColumnID>TiendaKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>255</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimTienda</TableID>
+                  <ColumnID>NombreTienda</ColumnID>
+                </Source>
+              </NameColumn>
+              <Usage>Key</Usage>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension>
+          <ID>Empleado</ID>
+          <Name>Empleado</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>ModeloDW</DataSourceViewID>
+          </Source>
+          <ErrorConfiguration>
+            <KeyNotFound>ReportAndStop</KeyNotFound>
+          </ErrorConfiguration>
+          <Attributes>
+            <Attribute>
+              <ID>Empleado</ID>
+              <Name>Empleado</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimEmpleado</TableID>
+                    <ColumnID>EmpleadoKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>101</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimEmpleado</TableID>
+                  <ColumnID>NombreCompleto</ColumnID>
+                </Source>
+              </NameColumn>
+              <Usage>Key</Usage>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension>
+          <ID>Orden</ID>
+          <Name>Orden</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>ModeloDW</DataSourceViewID>
+          </Source>
+          <ErrorConfiguration>
+            <KeyNotFound>ReportAndStop</KeyNotFound>
+          </ErrorConfiguration>
+          <Attributes>
+            <Attribute>
+              <ID>Orden</ID>
+              <Name>Orden</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimOrden</TableID>
+                    <ColumnID>OrdenKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>20</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimOrden</TableID>
+                  <ColumnID>OrdenNombre</ColumnID>
+                </Source>
+              </NameColumn>
+              <Usage>Key</Usage>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Estado</AttributeID>
+                  <Name>Estado</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>Estado</ID>
+              <Name>Estado</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimOrden</TableID>
+                    <ColumnID>EstadoCodigo</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>10</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimOrden</TableID>
+                  <ColumnID>Estado</ColumnID>
+                </Source>
+              </NameColumn>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Cubes>
+        <Cube>
+          <ID>Ventas</ID>
+          <Name>Ventas</Name>
+          <Description>Unidades, ventas y descuentos por producto, cliente, tienda, empleado, orden y tres roles de fecha. Ordenes es el equivalente operativo de facturas de BikeStores.</Description>
+          <Dimensions>
+            <Dimension>
+              <ID>Cliente</ID>
+              <Name>Cliente</Name>
+              <DimensionID>Cliente</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Cliente</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Cliente ID</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Version actual</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <ID>Producto</ID>
+              <Name>Producto</Name>
+              <DimensionID>Producto</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Producto</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Producto ID</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Marca</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Categoria</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Version actual</AttributeID>
+                </Attribute>
+              </Attributes>
+              <Hierarchies>
+                <Hierarchy>
+                  <HierarchyID>Por categoria</HierarchyID>
+                </Hierarchy>
+                <Hierarchy>
+                  <HierarchyID>Por marca</HierarchyID>
+                </Hierarchy>
+              </Hierarchies>
+            </Dimension>
+            <Dimension>
+              <ID>Tienda</ID>
+              <Name>Tienda</Name>
+              <DimensionID>Tienda</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Tienda</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <ID>Empleado</ID>
+              <Name>Empleado</Name>
+              <DimensionID>Empleado</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Empleado</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <ID>Orden</ID>
+              <Name>Orden</Name>
+              <DimensionID>Orden</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Orden</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Estado</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <ID>Fecha Orden</ID>
+              <Name>Fecha Orden</Name>
+              <DimensionID>Fecha</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Fecha</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Anio</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Mes</AttributeID>
+                </Attribute>
+              </Attributes>
+              <Hierarchies>
+                <Hierarchy>
+                  <HierarchyID>Calendario</HierarchyID>
+                </Hierarchy>
+              </Hierarchies>
+            </Dimension>
+            <Dimension>
+              <ID>Fecha Requerida</ID>
+              <Name>Fecha Requerida</Name>
+              <DimensionID>Fecha</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Fecha</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Anio</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Mes</AttributeID>
+                </Attribute>
+              </Attributes>
+              <Hierarchies>
+                <Hierarchy>
+                  <HierarchyID>Calendario</HierarchyID>
+                </Hierarchy>
+              </Hierarchies>
+            </Dimension>
+            <Dimension>
+              <ID>Fecha Envio</ID>
+              <Name>Fecha Envio</Name>
+              <DimensionID>Fecha</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Fecha</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Anio</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Mes</AttributeID>
+                </Attribute>
+              </Attributes>
+              <Hierarchies>
+                <Hierarchy>
+                  <HierarchyID>Calendario</HierarchyID>
+                </Hierarchy>
+              </Hierarchies>
+            </Dimension>
+          </Dimensions>
+          <DefaultMeasure>[Measures].[Ventas Netas]</DefaultMeasure>
+          <MeasureGroups>
+            <MeasureGroup>
+              <ID>Ventas</ID>
+              <Name>Ventas</Name>
+              <Type>Sales</Type>
+              <Measures>
+                <Measure>
+                  <ID>Unidades Vendidas</ID>
+                  <Name>Unidades Vendidas</Name>
+                  <Source>
+                    <DataType>BigInt</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>FactVenta</TableID>
+                      <ColumnID>Cantidad</ColumnID>
+                    </Source>
+                  </Source>
+                  <DataType>BigInt</DataType>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Ventas Brutas</ID>
+                  <Name>Ventas Brutas</Name>
+                  <Source>
+                    <DataType>Currency</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>FactVenta</TableID>
+                      <ColumnID>ImporteBruto</ColumnID>
+                    </Source>
+                  </Source>
+                  <DataType>Currency</DataType>
+                  <FormatString>#,##0.0000</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Descuentos</ID>
+                  <Name>Descuentos</Name>
+                  <Source>
+                    <DataType>Currency</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>FactVenta</TableID>
+                      <ColumnID>ImporteDescuento</ColumnID>
+                    </Source>
+                  </Source>
+                  <DataType>Currency</DataType>
+                  <FormatString>#,##0.0000</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Ventas Netas</ID>
+                  <Name>Ventas Netas</Name>
+                  <Source>
+                    <DataType>Currency</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>FactVenta</TableID>
+                      <ColumnID>ImporteNeto</ColumnID>
+                    </Source>
+                  </Source>
+                  <DataType>Currency</DataType>
+                  <FormatString>#,##0.0000</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Lineas Venta</ID>
+                  <Name>Lineas Venta</Name>
+                  <Source>
+                    <DataType>BigInt</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>FactVenta</TableID>
+                      <ColumnID>VentaKey</ColumnID>
+                    </Source>
+                  </Source>
+                  <AggregateFunction>Count</AggregateFunction>
+                  <DataType>BigInt</DataType>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+              </Measures>
+              <StorageMode>Molap</StorageMode>
+              <ProcessingMode>Regular</ProcessingMode>
+              <Dimensions>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Producto</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>ProductoKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Producto</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Cliente</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>ClienteKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Cliente</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Tienda</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>TiendaKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Tienda</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Empleado</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>EmpleadoKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Empleado</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Orden</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>OrdenKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Orden</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Fecha Orden</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>FechaOrdenKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Fecha</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Fecha Requerida</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>FechaRequeridaKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Fecha</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Fecha Envio</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>UnknownMember</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>FechaEnvioKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Fecha</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+              <Partitions>
+                <Partition>
+                  <ID>Ventas_Completa</ID>
+                  <Name>Ventas_Completa</Name>
+                  <Source xsi:type="QueryBinding">
+                    <DataSourceID>BikeStoresDW</DataSourceID>
+                    <QueryDefinition>SELECT VentaKey,OrdenKey,NumeroLinea,ProductoKey,ClienteKey,EmpleadoKey,TiendaKey,FechaOrdenKey,FechaRequeridaKey,FechaEnvioKey,Cantidad,ImporteBruto,ImporteDescuento,ImporteNeto FROM dw.FactVenta</QueryDefinition>
+                  </Source>
+                  <StorageMode>Molap</StorageMode>
+                  <ProcessingMode>Regular</ProcessingMode>
+                </Partition>
+              </Partitions>
+            </MeasureGroup>
+            <MeasureGroup>
+              <ID>Ordenes distintas</ID>
+              <Name>Ordenes distintas</Name>
+              <Type>Sales</Type>
+              <Measures>
+                <Measure>
+                  <ID>Ordenes</ID>
+                  <Name>Ordenes</Name>
+                  <Source>
+                    <DataType>Integer</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>FactVenta</TableID>
+                      <ColumnID>OrdenKey</ColumnID>
+                    </Source>
+                  </Source>
+                  <AggregateFunction>DistinctCount</AggregateFunction>
+                  <DataType>BigInt</DataType>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+              </Measures>
+              <StorageMode>Molap</StorageMode>
+              <ProcessingMode>Regular</ProcessingMode>
+              <Dimensions>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Producto</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>ProductoKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Producto</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Cliente</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>ClienteKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Cliente</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Tienda</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>TiendaKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Tienda</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Empleado</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>EmpleadoKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Empleado</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Orden</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>OrdenKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Orden</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Fecha Orden</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>FechaOrdenKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Fecha</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Fecha Requerida</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>Error</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>FechaRequeridaKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Fecha</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Fecha Envio</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <NullProcessing>UnknownMember</NullProcessing>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactVenta</TableID>
+                            <ColumnID>FechaEnvioKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <AttributeID>Fecha</AttributeID>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+              <Partitions>
+                <Partition>
+                  <ID>Ordenes distintas_Completa</ID>
+                  <Name>Ordenes distintas_Completa</Name>
+                  <Source xsi:type="QueryBinding">
+                    <DataSourceID>BikeStoresDW</DataSourceID>
+                    <QueryDefinition>SELECT VentaKey,OrdenKey,NumeroLinea,ProductoKey,ClienteKey,EmpleadoKey,TiendaKey,FechaOrdenKey,FechaRequeridaKey,FechaEnvioKey,Cantidad,ImporteBruto,ImporteDescuento,ImporteNeto FROM dw.FactVenta</QueryDefinition>
+                  </Source>
+                  <StorageMode>Molap</StorageMode>
+                  <ProcessingMode>Regular</ProcessingMode>
+                </Partition>
+              </Partitions>
+            </MeasureGroup>
+          </MeasureGroups>
+          <Source>
+            <DataSourceViewID>ModeloDW</DataSourceViewID>
+          </Source>
+          <MdxScripts>
+            <MdxScript>
+              <ID>Calculos</ID>
+              <Name>Calculos</Name>
+              <Commands>
+                <Command>
+                  <Text>CALCULATE;</Text>
+                </Command>
+              </Commands>
+            </MdxScript>
+          </MdxScripts>
+          <ErrorConfiguration>
+            <KeyNotFound>ReportAndStop</KeyNotFound>
+          </ErrorConfiguration>
+        </Cube>
+      </Cubes>
+      <DataSources>
+        <DataSource xsi:type="RelationalDataSource">
+          <ID>BikeStoresDW</ID>
+          <Name>BikeStoresDW</Name>
+          <ConnectionString>Provider=MSOLEDBSQL;Data Source=127.0.0.1,1436;User ID=bikestores_ssas;Initial Catalog=BikeStoresDW;Use Encryption for Data=True;Trust Server Certificate=True</ConnectionString>
+          <ImpersonationInfo>
+            <ImpersonationMode>ImpersonateServiceAccount</ImpersonationMode>
+          </ImpersonationInfo>
+          <Timeout>PT0S</Timeout>
+        </DataSource>
+      </DataSources>
+      <DataSourceViews>
+        <DataSourceView>
+          <ID>ModeloDW</ID>
+          <Name>ModeloDW</Name>
+          <DataSourceID>BikeStoresDW</DataSourceID>
+          <Schema>
+            <xs:schema id="ModeloDW" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+              <xs:element name="ModeloDW" msdata:IsDataSet="true" msdata:Locale="">
+                <xs:complexType>
+                  <xs:choice minOccurs="0" maxOccurs="unbounded">
+                    <xs:element name="DimFecha" msprop:QueryDefinition="SELECT FechaKey,Fecha,Anio,Mes,NombreMes,Anio*100+Mes AS AnioMes,CONVERT(nvarchar(10),Fecha,23) AS FechaNombre FROM dw.DimFecha" msprop:FriendlyName="DimFecha" msprop:DbTableName="DimFecha">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="FechaKey" type="xs:int" />
+                          <xs:element name="Fecha" type="xs:dateTime" />
+                          <xs:element name="Anio" type="xs:short" />
+                          <xs:element name="Mes" type="xs:unsignedByte" />
+                          <xs:element name="NombreMes">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="10" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="AnioMes" msdata:ReadOnly="true" type="xs:int" minOccurs="0" />
+                          <xs:element name="FechaNombre" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="10" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="DimCliente" msprop:QueryDefinition="SELECT ClienteKey,ClienteID,NombreCompleto,EsActual FROM dw.DimCliente" msprop:FriendlyName="DimCliente" msprop:DbTableName="DimCliente">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="ClienteKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="ClienteID" type="xs:int" />
+                          <xs:element name="NombreCompleto">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="511" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="EsActual" type="xs:boolean" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="DimProducto" msprop:QueryDefinition="SELECT ProductoKey,ProductoID,NombreProducto,Marca,Categoria,EsActual FROM dw.DimProducto" msprop:FriendlyName="DimProducto" msprop:DbTableName="DimProducto">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="ProductoKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="ProductoID" type="xs:int" />
+                          <xs:element name="NombreProducto">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="255" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="Marca">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="255" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="Categoria">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="255" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="EsActual" type="xs:boolean" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="DimTienda" msprop:QueryDefinition="SELECT TiendaKey,TiendaID,NombreTienda FROM dw.DimTienda" msprop:FriendlyName="DimTienda" msprop:DbTableName="DimTienda">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="TiendaKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="TiendaID" type="xs:int" />
+                          <xs:element name="NombreTienda">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="255" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="DimEmpleado" msprop:QueryDefinition="SELECT EmpleadoKey,EmpleadoID,NombreCompleto FROM dw.DimEmpleado" msprop:FriendlyName="DimEmpleado" msprop:DbTableName="DimEmpleado">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="EmpleadoKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="EmpleadoID" type="xs:int" />
+                          <xs:element name="NombreCompleto">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="101" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="DimOrden" msprop:QueryDefinition="SELECT OrdenKey,OrdenID,CONVERT(nvarchar(20),OrdenID) AS OrdenNombre,EstadoCodigo,Estado FROM dw.DimOrden" msprop:FriendlyName="DimOrden" msprop:DbTableName="DimOrden">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="OrdenKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="OrdenID" type="xs:int" />
+                          <xs:element name="OrdenNombre" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="20" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="EstadoCodigo" type="xs:unsignedByte" />
+                          <xs:element name="Estado" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="10" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="FactVenta" msprop:QueryDefinition="SELECT VentaKey,OrdenKey,NumeroLinea,ProductoKey,ClienteKey,EmpleadoKey,TiendaKey,FechaOrdenKey,FechaRequeridaKey,FechaEnvioKey,Cantidad,ImporteBruto,ImporteDescuento,ImporteNeto FROM dw.FactVenta" msprop:FriendlyName="FactVenta" msprop:DbTableName="FactVenta">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="VentaKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:long" />
+                          <xs:element name="OrdenKey" type="xs:int" />
+                          <xs:element name="NumeroLinea" type="xs:int" />
+                          <xs:element name="ProductoKey" type="xs:int" />
+                          <xs:element name="ClienteKey" type="xs:int" />
+                          <xs:element name="EmpleadoKey" type="xs:int" />
+                          <xs:element name="TiendaKey" type="xs:int" />
+                          <xs:element name="FechaOrdenKey" type="xs:int" />
+                          <xs:element name="FechaRequeridaKey" type="xs:int" />
+                          <xs:element name="FechaEnvioKey" type="xs:int" minOccurs="0" />
+                          <xs:element name="Cantidad" type="xs:int" />
+                          <xs:element name="ImporteBruto" msdata:ReadOnly="true" type="xs:decimal" minOccurs="0" />
+                          <xs:element name="ImporteDescuento" msdata:ReadOnly="true" type="xs:decimal" minOccurs="0" />
+                          <xs:element name="ImporteNeto" msdata:ReadOnly="true" type="xs:decimal" minOccurs="0" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:choice>
+                </xs:complexType>
+                <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//DimFecha" />
+                  <xs:field xpath="FechaKey" />
+                </xs:unique>
+                <xs:unique name="DimCliente_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//DimCliente" />
+                  <xs:field xpath="ClienteKey" />
+                </xs:unique>
+                <xs:unique name="DimProducto_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//DimProducto" />
+                  <xs:field xpath="ProductoKey" />
+                </xs:unique>
+                <xs:unique name="DimTienda_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//DimTienda" />
+                  <xs:field xpath="TiendaKey" />
+                </xs:unique>
+                <xs:unique name="DimEmpleado_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//DimEmpleado" />
+                  <xs:field xpath="EmpleadoKey" />
+                </xs:unique>
+                <xs:unique name="DimOrden_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//DimOrden" />
+                  <xs:field xpath="OrdenKey" />
+                </xs:unique>
+                <xs:unique name="FactVenta_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//FactVenta" />
+                  <xs:field xpath="VentaKey" />
+                </xs:unique>
+              </xs:element>
+              <xs:annotation>
+                <xs:appinfo>
+                  <msdata:Relationship name="DimProducto_FactVenta_ProductoKey" msdata:parent="DimProducto" msdata:child="FactVenta" msdata:parentkey="ProductoKey" msdata:childkey="ProductoKey" />
+                  <msdata:Relationship name="DimCliente_FactVenta_ClienteKey" msdata:parent="DimCliente" msdata:child="FactVenta" msdata:parentkey="ClienteKey" msdata:childkey="ClienteKey" />
+                  <msdata:Relationship name="DimTienda_FactVenta_TiendaKey" msdata:parent="DimTienda" msdata:child="FactVenta" msdata:parentkey="TiendaKey" msdata:childkey="TiendaKey" />
+                  <msdata:Relationship name="DimEmpleado_FactVenta_EmpleadoKey" msdata:parent="DimEmpleado" msdata:child="FactVenta" msdata:parentkey="EmpleadoKey" msdata:childkey="EmpleadoKey" />
+                  <msdata:Relationship name="DimOrden_FactVenta_OrdenKey" msdata:parent="DimOrden" msdata:child="FactVenta" msdata:parentkey="OrdenKey" msdata:childkey="OrdenKey" />
+                  <msdata:Relationship name="DimFecha_FactVenta_FechaOrdenKey" msdata:parent="DimFecha" msdata:child="FactVenta" msdata:parentkey="FechaKey" msdata:childkey="FechaOrdenKey" />
+                  <msdata:Relationship name="DimFecha_FactVenta_FechaRequeridaKey" msdata:parent="DimFecha" msdata:child="FactVenta" msdata:parentkey="FechaKey" msdata:childkey="FechaRequeridaKey" />
+                  <msdata:Relationship name="DimFecha_FactVenta_FechaEnvioKey" msdata:parent="DimFecha" msdata:child="FactVenta" msdata:parentkey="FechaKey" msdata:childkey="FechaEnvioKey" />
+                </xs:appinfo>
+              </xs:annotation>
+            </xs:schema>
+            <ModeloDW xmlns="" />
+          </Schema>
+        </DataSourceView>
+      </DataSourceViews>
+    </Database>
+  </ObjectDefinition>
+</Create>

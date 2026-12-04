@@ -1,0 +1,28 @@
+-- En SSMS: conectar a Analysis Services en localhost:2384 y seleccionar BikeStoresOLAP.
+-- Ejecutar cada consulta por separado. No ejecutar en una ventana T-SQL.
+
+-- Totales; Ordenes es el equivalente operativo de facturas, no el número de líneas.
+SELECT {[Measures].[Unidades Vendidas], [Measures].[Ventas Brutas],
+        [Measures].[Descuentos], [Measures].[Ventas Netas],
+        [Measures].[Lineas Venta], [Measures].[Ordenes]} ON COLUMNS
+FROM [Ventas];
+
+-- Importe y unidades por categoría. Marca y categoría conservan atributos históricos SCD2.
+SELECT {[Measures].[Ventas Netas], [Measures].[Unidades Vendidas]} ON COLUMNS,
+       NON EMPTY [Producto].[Categoria].[Categoria].Members ON ROWS
+FROM [Ventas];
+
+-- Ventas y órdenes distintas por tienda.
+SELECT {[Measures].[Ventas Netas], [Measures].[Ordenes]} ON COLUMNS,
+       NON EMPTY [Tienda].[Tienda].[Tienda].Members ON ROWS
+FROM [Ventas];
+
+-- Navegar el calendario de emisión (también existen Fecha Requerida y Fecha Envio).
+SELECT {[Measures].[Ventas Netas]} ON COLUMNS,
+       NON EMPTY [Fecha Orden].[Calendario].[Mes].Members ON ROWS
+FROM [Ventas];
+
+-- Órdenes todavía sin fecha de envío: no se reemplazan por una fecha inventada.
+SELECT {[Measures].[Ventas Netas], [Measures].[Ordenes]} ON COLUMNS
+FROM [Ventas]
+WHERE ([Fecha Envio].[Fecha].UnknownMember);
