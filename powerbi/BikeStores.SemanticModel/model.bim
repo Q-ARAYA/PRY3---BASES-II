@@ -1,0 +1,306 @@
+{
+  "name": "BikeStores",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "es-CR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "tables": [
+      {
+        "name": "Ventas",
+        "columns": [
+          {
+            "name": "VentaKey",
+            "dataType": "int64",
+            "sourceColumn": "VentaKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "OrdenID",
+            "dataType": "int64",
+            "sourceColumn": "OrdenID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ProductoID",
+            "dataType": "int64",
+            "sourceColumn": "ProductoID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Producto",
+            "dataType": "string",
+            "sourceColumn": "Producto",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Marca",
+            "dataType": "string",
+            "sourceColumn": "Marca",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Categoria",
+            "dataType": "string",
+            "sourceColumn": "Categoria",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ClienteID",
+            "dataType": "int64",
+            "sourceColumn": "ClienteID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Cliente",
+            "dataType": "string",
+            "sourceColumn": "Cliente",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EmpleadoID",
+            "dataType": "int64",
+            "sourceColumn": "EmpleadoID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Empleado",
+            "dataType": "string",
+            "sourceColumn": "Empleado",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TiendaID",
+            "dataType": "int64",
+            "sourceColumn": "TiendaID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Tienda",
+            "dataType": "string",
+            "sourceColumn": "Tienda",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Estado",
+            "dataType": "string",
+            "sourceColumn": "Estado",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FechaOrden",
+            "dataType": "dateTime",
+            "sourceColumn": "FechaOrden",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "FechaRequerida",
+            "dataType": "dateTime",
+            "sourceColumn": "FechaRequerida",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "FechaEnvio",
+            "dataType": "dateTime",
+            "sourceColumn": "FechaEnvio",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "Cantidad",
+            "dataType": "int64",
+            "sourceColumn": "Cantidad",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ImporteBruto",
+            "dataType": "decimal",
+            "sourceColumn": "ImporteBruto",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ImporteDescuento",
+            "dataType": "decimal",
+            "sourceColumn": "ImporteDescuento",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ImporteNeto",
+            "dataType": "decimal",
+            "sourceColumn": "ImporteNeto",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ventas netas",
+            "expression": "SUM(Ventas[ImporteNeto])",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Ventas brutas",
+            "expression": "SUM(Ventas[ImporteBruto])",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Descuentos",
+            "expression": "SUM(Ventas[ImporteDescuento])",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Unidades vendidas",
+            "expression": "SUM(Ventas[Cantidad])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Ordenes",
+            "expression": "DISTINCTCOUNT(Ventas[OrdenID])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Lineas",
+            "expression": "COUNTROWS(Ventas)",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Ventas",
+            "mode": "directQuery",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(\"localhost,1436\", \"BikeStoresDW\", [CreateNavigationProperties=false]),",
+                "    Datos = Origen{[Schema=\"dw\", Item=\"vReporteVentas\"]}[Data]",
+                "in",
+                "    Datos"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Inventario",
+        "columns": [
+          {
+            "name": "FechaCaptura",
+            "dataType": "dateTime",
+            "sourceColumn": "FechaCaptura",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "ProductoID",
+            "dataType": "int64",
+            "sourceColumn": "ProductoID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Producto",
+            "dataType": "string",
+            "sourceColumn": "Producto",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Marca",
+            "dataType": "string",
+            "sourceColumn": "Marca",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Categoria",
+            "dataType": "string",
+            "sourceColumn": "Categoria",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TiendaID",
+            "dataType": "int64",
+            "sourceColumn": "TiendaID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Tienda",
+            "dataType": "string",
+            "sourceColumn": "Tienda",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cantidad",
+            "dataType": "int64",
+            "sourceColumn": "Cantidad",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "CapturadoEn",
+            "dataType": "dateTime",
+            "sourceColumn": "CapturadoEn",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "dd/MM/yyyy"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Unidades en inventario",
+            "expression": "SUM(Inventario[Cantidad])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Productos con stock",
+            "expression": "CALCULATE(DISTINCTCOUNT(Inventario[ProductoID]), KEEPFILTERS(Inventario[Cantidad] > 0))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Tiendas con stock",
+            "expression": "CALCULATE(DISTINCTCOUNT(Inventario[TiendaID]), KEEPFILTERS(Inventario[Cantidad] > 0))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Fecha de captura",
+            "expression": "FORMAT(CALCULATE(MAX(Inventario[FechaCaptura]), REMOVEFILTERS(Inventario)), \"dd/MM/yyyy\")",
+            "formatString": "General"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Inventario",
+            "mode": "directQuery",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(\"localhost,1436\", \"BikeStoresDW\", [CreateNavigationProperties=false]),",
+                "    Datos = Origen{[Schema=\"dw\", Item=\"vReporteInventarioActual\"]}[Data]",
+                "in",
+                "    Datos"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

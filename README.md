@@ -25,7 +25,7 @@ Modelo dimensional instalado y verificado en BikeStoresDW (01/12/2026).
 Carga inicial real completada mediante SSIS con resultado Success (01/12/2026, hora de Costa Rica).
 El DW contiene dimensiones y hechos de BikeStores, además del cliente técnico 0.
 Actualización SCD1/SCD2 implementada y ejecutada con SSIS (02/12/2026).
-Job registrado y validado por horario con fallos y recuperación (tarea 6 completa). Cubo SSAS publicado, procesado y contrastado contra SQL (tarea 7 completa). Pendientes los dashboards y la validación final.
+Job registrado y validado por horario con fallos y recuperación (tarea 6 completa). Cubo SSAS publicado, procesado y contrastado contra SQL (tarea 7 completa). Dashboards nativos Power BI generados y abiertos en Desktop; conexión inicial pendiente de credenciales manuales y revisión visual. Vistas de reportes verificadas con 19 comprobaciones (05/12/2026).
 
 ## Estructura
 
@@ -34,7 +34,8 @@ Job registrado y validado por horario con fallos y recuperación (tarea 6 comple
 - sql/: 00-inicio.sql prepara el DW, 01-bikestores.sql importa el origen y 02-verificar-origen.sql comprueba sus datos.
 - ssis/: CargaInicial.dtsx, Actualizacion.dtsx, generador, lanzador y prueba integral; paquetes sin contraseñas guardadas.
 - ssas/: modelo multidimensional, definición XMLA, instalador, publicación/procesamiento y consultas MDX.
-- README.md: arranque, diseño y tareas. Power BI se añadirá en su tarea.
+- powerbi/: proyecto BikeStores.pbip, dos páginas, modelo DirectQuery, generador y pruebas.
+- README.md: arranque, diseño y tareas.
 
 ## Arranque desde WSL
 
@@ -78,7 +79,7 @@ Para enviar consultas: `bash proyecto.sh sql < sql/00-inicio.sql`.
 5. [x] Implementar SCD1/SCD2; 17 comprobaciones SSIS, dos pruebas de rollback y doce de integridad aprobadas.
 6. [x] Crear el orquestador/job, registros de ejecución y recuperación ante fallos. Subtareas 6.1 a 6.5 completadas.
 7. [x] Crear y publicar el cubo en SSAS: 25 comprobaciones de definición/permisos, 17 MDX/SQL y 11 del job integrado aprobadas.
-8. [ ] Crear los dashboards de ventas e inventario conectados al DW.
+8. [ ] Dashboards generados: vistas SQL, modelo DirectQuery y dos páginas listos; falta validar la conexión y los visuales en Desktop.
 9. [ ] Validar indicadores contra BikeStores y preparar la demostración.
 
 ## Modelo dimensional: tarea 3
@@ -1139,5 +1140,74 @@ Referencias Microsoft: [instalación de Analysis Services](https://learn.microso
 [objetos OLAP con AMO](https://learn.microsoft.com/en-us/analysis-services/amo/programming-amo-olap-basic-objects)
 y [tipos de datos de Analysis Services](https://learn.microsoft.com/en-us/analysis-services/multidimensional-models/olap-physical/data-types-in-analysis-services).
 
-Sigue la **tarea 8: crear los dashboards de ventas e inventario conectados al DW**.
-Después queda la validación final y la demostración de la tarea 9.
+La tarea 8 tiene la implementación descrita a continuación; su revisión visual sigue pendiente.
+Después queda cerrar la demostración de la tarea 9.
+
+
+## Dashboards Power BI: tarea 8
+
+Abrir `powerbi/BikeStores.pbip` con Power BI Desktop instalado en Windows.
+Es un proyecto editable nativo; conservar juntas las carpetas Report y SemanticModel.
+No requiere publicar en la nube ni iniciar sesión de Microsoft para trabajar localmente.
+
+Preparar las vistas desde WSL, con el DW ya cargado:
+
+```bash
+bash proyecto.sh iniciar
+bash proyecto.sh preparar-reportes
+```
+
+En el primer acceso a SQL, elegir **Base de datos**, servidor `localhost,1436`,
+base `BikeStoresDW`, usuario `bikestores_ssas` y contraseña local `SSAS_SQL_PASSWORD`
+de `.env.ssas`. No guardar esa contraseña en archivos del proyecto ni compartirla.
+Este lector, creado durante la publicación del cubo, tiene SELECT en dw.
+Mantener WSL/SQL disponible durante la revisión; los datos se consultan mediante DirectQuery.
+
+| Página | Contenido |
+| --- | --- |
+| Ventas | Ventas netas/brutas, descuentos, unidades, órdenes distintas y líneas; gráficos por categoría, tienda, empleado, producto, cliente y fecha; filtros de cliente, marca, intervalo de fecha y estado. |
+| Inventario | Unidades, productos y tiendas con stock, fecha de captura; gráficos por categoría, marca y tienda, detalle por producto; filtros de tienda, categoría y marca. |
+
+`sql/14-reportes.sql` crea dos vistas sin copiar datos: ventas conserva una fila por
+línea e históricos SCD2; inventario expone solo la última captura diaria global.
+Sumar todas las capturas de inventario duplicaría las existencias entre días.
+Órdenes usa DISTINCTCOUNT; representa pedidos, no facturas fiscales.
+Los importes usan la unidad monetaria del origen, sin conversión de moneda.
+
+Para regenerar los archivos desde su definición (sobrescribe el diseño generado;
+respaldar primero cualquier edición manual), cerrar el proyecto y ejecutar:
+
+```powershell
+node .\powerbi\generar.mjs
+powershell.exe -NoProfile -File .\powerbi\probar.ps1
+```
+
+La validación automática pasó 19 comprobaciones de vistas, filtros SQL, totales,
+última captura y enlaces de campos. También se validaron 36 archivos contra los
+esquemas oficiales de Microsoft y el modelo se deserializó con TOM.
+Estas pruebas no demuestran la apariencia ni las interacciones reales en Desktop.
+La apertura real llegó al diálogo de credenciales; la revisión visual está pendiente.
+Las evidencias locales están en `tmp/powerbi/verificacion.json`; `.pbi/` y `tmp/`
+están excluidos de Git.
+
+## Guion de demostración y cierre: tarea 9
+
+1. Iniciar SQL en WSL; revisar `bash proyecto.sh estado` y `bash proyecto.sh ver-ejecuciones`.
+2. Mostrar los paquetes SSIS, las reglas SCD y el registro de una ejecución correcta;
+   enseñar la configuración horaria y los registros de fallos/recuperación existentes.
+3. Verificar el cubo con `powershell.exe -NoProfile -File .\ssas\cubo.ps1 -Accion Verificar`.
+   Se repitieron y aprobaron sus 17 contrastes MDX/SQL el 05/12/2026.
+4. Abrir BikeStores.pbip, conectar y quitar filtros: esperar neto 7689116.5576,
+   unidades 7078, órdenes 1615 y líneas 4722 en la carga original.
+5. Seleccionar una marca y un cliente, ajustar fechas y comprobar cambios coherentes;
+   limpiar selecciones. Confirmar que los gráficos se cruzan al seleccionar una barra.
+6. En Inventario, sin filtros, esperar 13511 unidades y 939 filas de detalle en la
+   captura verificada del 05/12/2026; probar tienda y categoría, después limpiar.
+7. Volver a ejecutar `powerbi/probar.ps1` y comparar la evidencia con lo visible.
+   Las cifras pueden cambiar si se modifica BikeStores y se vuelve a cargar.
+
+Pendiente para cerrar: ingresar credenciales en Desktop, comprobar las dos páginas
+con datos reales, filtros/legibilidad y guardar los ajustes que esa revisión requiera;
+realizar la demostración integral. El ETL, orquestador, DW y cubo ya implementados
+cubren los componentes de los 80 puntos previos a dashboards en la rúbrica;
+esto no equivale a una calificación garantizada ni acredita pruebas visuales pendientes.

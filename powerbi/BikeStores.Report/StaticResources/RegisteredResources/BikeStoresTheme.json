@@ -1,0 +1,32 @@
+{
+  "name": "BikeStores",
+  "dataColors": [
+    "#2563EB",
+    "#0D9488",
+    "#7C3AED",
+    "#EA580C",
+    "#0891B2",
+    "#DB2777",
+    "#64748B"
+  ],
+  "background": "#F3F6FA",
+  "foreground": "#18243B",
+  "tableAccent": "#2563EB",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#18243B"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#475569"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#18243B"
+    }
+  }
+}
