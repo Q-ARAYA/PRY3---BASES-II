@@ -211,5 +211,37 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3a1586c0998a96283096",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Inventario"
+              }
+            },
+            "Property": "Tienda"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8f0f7dffbc9b34fbc3fe",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Inventario"
+              }
+            },
+            "Property": "Unidades en inventario"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

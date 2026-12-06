@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "titulo_inventario",
   "position": {
     "x": 24,
     "y": 16,
-    "width": 1392,
-    "height": 52,
     "z": 17,
+    "height": 52,
+    "width": 1392,
     "tabOrder": 18
   },
   "visual": {
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "24pt",
-                      "color": "#0D9488"
+                      "color": "#0d9488"
                     }
                   }
                 ]
