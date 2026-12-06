@@ -27,18 +27,6 @@
                     }
                   }
                 ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Importes netos, unidades y órdenes. Filtra por cliente, marca, fechas y estado.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#64748B"
-                    }
-                  }
-                ]
               }
             ]
           }

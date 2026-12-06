@@ -1,16 +1,39 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "filtro_tienda",
   "position": {
     "x": 24,
     "y": 82,
-    "width": 448,
-    "height": 82,
     "z": 18,
+    "height": 82,
+    "width": 448,
     "tabOrder": 19
   },
   "visual": {
     "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Inventario"
+                    }
+                  },
+                  "Property": "Tienda"
+                }
+              },
+              "queryRef": "Inventario.Tienda",
+              "nativeQueryRef": "Tienda",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
     "objects": {
       "data": [
         {
@@ -36,6 +59,11 @@
               }
             }
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },
@@ -122,28 +150,6 @@
           }
         }
       ]
-    },
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Inventario"
-                    }
-                  },
-                  "Property": "Tienda"
-                }
-              },
-              "queryRef": "Inventario.Tienda",
-              "nativeQueryRef": "Tienda"
-            }
-          ]
-        }
-      }
     }
   }
 }

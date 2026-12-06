@@ -1,16 +1,39 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "filtro_estado",
   "position": {
     "x": 1142,
     "y": 82,
-    "width": 274,
-    "height": 82,
     "z": 4,
+    "height": 82,
+    "width": 274,
     "tabOrder": 5
   },
   "visual": {
     "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Estado"
+                }
+              },
+              "queryRef": "Ventas.Estado",
+              "nativeQueryRef": "Estado",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
     "objects": {
       "data": [
         {
@@ -122,28 +145,6 @@
           }
         }
       ]
-    },
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "Estado"
-                }
-              },
-              "queryRef": "Ventas.Estado",
-              "nativeQueryRef": "Estado"
-            }
-          ]
-        }
-      }
     }
   }
 }

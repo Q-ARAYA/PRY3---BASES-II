@@ -1,16 +1,39 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "filtro_fecha",
   "position": {
     "x": 706,
     "y": 82,
-    "width": 420,
-    "height": 82,
     "z": 3,
+    "height": 82,
+    "width": 420,
     "tabOrder": 4
   },
   "visual": {
     "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "FechaOrden"
+                }
+              },
+              "queryRef": "Ventas.FechaOrden",
+              "nativeQueryRef": "FechaOrden",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
     "objects": {
       "data": [
         {
@@ -36,6 +59,11 @@
               }
             }
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },
@@ -122,28 +150,24 @@
           }
         }
       ]
-    },
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "FechaOrden"
-                }
-              },
-              "queryRef": "Ventas.FechaOrden",
-              "nativeQueryRef": "FechaOrden"
-            }
-          ]
-        }
-      }
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a5ea0106183fb97704d0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Ventas"
+              }
+            },
+            "Property": "FechaOrden"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

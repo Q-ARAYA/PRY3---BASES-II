@@ -1,16 +1,74 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "grafico_inventario_0",
   "position": {
     "x": 24,
     "y": 302,
-    "width": 448,
-    "height": 240,
     "z": 25,
+    "height": 240,
+    "width": 448,
     "tabOrder": 26
   },
   "visual": {
     "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Inventario"
+                    }
+                  },
+                  "Property": "Categoria"
+                }
+              },
+              "queryRef": "Inventario.Categoria",
+              "nativeQueryRef": "Categoria",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Inventario"
+                    }
+                  },
+                  "Property": "Unidades en inventario"
+                }
+              },
+              "queryRef": "Inventario.Unidades en inventario",
+              "nativeQueryRef": "Unidades en inventario"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Inventario"
+                  }
+                },
+                "Property": "Unidades en inventario"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
     "objects": {
       "dataPoint": [
         {
@@ -152,63 +210,6 @@
           }
         }
       ]
-    },
-    "query": {
-      "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Inventario"
-                    }
-                  },
-                  "Property": "Categoria"
-                }
-              },
-              "queryRef": "Inventario.Categoria",
-              "nativeQueryRef": "Categoria"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Inventario"
-                    }
-                  },
-                  "Property": "Unidades en inventario"
-                }
-              },
-              "queryRef": "Inventario.Unidades en inventario",
-              "nativeQueryRef": "Unidades en inventario"
-            }
-          ]
-        }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Inventario"
-                  }
-                },
-                "Property": "Unidades en inventario"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
-      }
     }
   }
 }

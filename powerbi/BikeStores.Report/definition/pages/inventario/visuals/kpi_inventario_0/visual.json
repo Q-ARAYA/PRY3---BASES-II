@@ -153,11 +153,11 @@
                       "Entity": "Inventario"
                     }
                   },
-                  "Property": "Unidades en inventario"
+                  "Property": "Existencias visibles"
                 }
               },
-              "queryRef": "Inventario.Unidades en inventario",
-              "nativeQueryRef": "Unidades en inventario"
+              "queryRef": "Inventario.Existencias visibles",
+              "nativeQueryRef": "Existencias visibles"
             }
           ]
         }

@@ -27,18 +27,6 @@
                     }
                   }
                 ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Última captura publicada en el DW. No se suman existencias de días diferentes.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#64748B"
-                    }
-                  }
-                ]
               }
             ]
           }

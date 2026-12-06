@@ -1,16 +1,39 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "filtro_marca_inventario",
   "position": {
     "x": 968,
     "y": 82,
-    "width": 448,
-    "height": 82,
     "z": 20,
+    "height": 82,
+    "width": 448,
     "tabOrder": 21
   },
   "visual": {
     "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Inventario"
+                    }
+                  },
+                  "Property": "Marca"
+                }
+              },
+              "queryRef": "Inventario.Marca",
+              "nativeQueryRef": "Marca",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
     "objects": {
       "data": [
         {
@@ -122,28 +145,6 @@
           }
         }
       ]
-    },
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Inventario"
-                    }
-                  },
-                  "Property": "Marca"
-                }
-              },
-              "queryRef": "Inventario.Marca",
-              "nativeQueryRef": "Marca"
-            }
-          ]
-        }
-      }
     }
   }
 }

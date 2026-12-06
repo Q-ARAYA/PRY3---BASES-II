@@ -1,0 +1,195 @@
+table Ventas
+	lineageTag: 57440eeb-8342-47fa-abcb-3405216a1dad
+
+	measure 'Ventas netas' = SUM(Ventas[ImporteNeto])
+		formatString: #,##0.00
+		lineageTag: 858f796a-7ac0-4212-a2b7-ead544e6f48d
+
+	measure 'Ventas brutas' = SUM(Ventas[ImporteBruto])
+		formatString: #,##0.00
+		lineageTag: 6e86d156-520e-4d81-9426-e5df7912f6ff
+
+	measure Descuentos = SUM(Ventas[ImporteDescuento])
+		formatString: #,##0.00
+		lineageTag: f46da700-943b-404f-803a-7aa35d9f4a9d
+
+	measure 'Unidades vendidas' = SUM(Ventas[Cantidad])
+		formatString: #,##0
+		lineageTag: 88f4ad1a-c8ac-4f4b-8887-2aa1b6dfb43a
+
+	measure Ordenes = DISTINCTCOUNT(Ventas[OrdenID])
+		formatString: #,##0
+		lineageTag: 2ffb39fe-94b5-468a-8a7e-afdb9d6329aa
+
+	measure Lineas = COUNTROWS(Ventas)
+		formatString: #,##0
+		lineageTag: c2eaec3d-9b4e-405d-a8e2-58134f51f8c2
+
+	column VentaKey
+		dataType: int64
+		isHidden
+		lineageTag: d64da7ba-905c-486a-b3b7-bbabc5ae4082
+		summarizeBy: none
+		sourceColumn: VentaKey
+
+	column OrdenID
+		dataType: int64
+		isHidden
+		lineageTag: e104c4a2-0e2d-4f16-8593-8304ed832c6b
+		summarizeBy: none
+		sourceColumn: OrdenID
+
+	column ProductoID
+		dataType: int64
+		isHidden
+		lineageTag: 9f418ba6-1497-4c8e-b845-fcfdc1263f96
+		summarizeBy: none
+		sourceColumn: ProductoID
+
+	column Producto
+		dataType: string
+		lineageTag: ac21e790-3c2f-4966-9f04-9321ff071ae9
+		summarizeBy: none
+		sourceColumn: Producto
+
+	column Marca
+		dataType: string
+		lineageTag: 8fa9cd94-df91-4ea2-80a4-149ad0a090cb
+		summarizeBy: none
+		sourceColumn: Marca
+
+	column Categoria
+		dataType: string
+		lineageTag: dd6dfad0-d81f-4db5-bbd2-0f4bf4d280c8
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column ClienteID
+		dataType: int64
+		isHidden
+		lineageTag: bd1aa7b7-fc24-4513-a487-a6212c3d8769
+		summarizeBy: none
+		sourceColumn: ClienteID
+
+	column Cliente
+		dataType: string
+		lineageTag: 19628ca2-bf60-45ca-ac78-98e2f292d9a0
+		summarizeBy: none
+		sourceColumn: Cliente
+
+	column EmpleadoID
+		dataType: int64
+		isHidden
+		lineageTag: 8a69d4bf-8fab-494f-b344-bd1a986c1f20
+		summarizeBy: none
+		sourceColumn: EmpleadoID
+
+	column Empleado
+		dataType: string
+		lineageTag: 59ae8590-c226-4095-bb1c-94604dd52781
+		summarizeBy: none
+		sourceColumn: Empleado
+
+	column TiendaID
+		dataType: int64
+		isHidden
+		lineageTag: 50bb35e4-7831-4a04-b6e6-7a3bf5843337
+		summarizeBy: none
+		sourceColumn: TiendaID
+
+	column Tienda
+		dataType: string
+		lineageTag: d0718685-4133-4528-8966-2cbb3d3e9da4
+		summarizeBy: none
+		sourceColumn: Tienda
+
+	column Estado
+		dataType: string
+		lineageTag: a9ba048e-30ca-497e-81c1-0be97aa30e06
+		summarizeBy: none
+		sourceColumn: Estado
+
+	column FechaOrden
+		dataType: dateTime
+		isNullable: false
+		formatString: dd/MM/yyyy
+		sourceProviderType: date
+		lineageTag: 0c8c7102-fa5d-40e2-bc12-0872cdfd5383
+		summarizeBy: none
+		sourceColumn: FechaOrden
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FechaRequerida
+		dataType: dateTime
+		isNullable: false
+		formatString: dd/MM/yyyy
+		sourceProviderType: date
+		lineageTag: 6cedcd7c-a644-4fa3-b58c-e9979cb0d5a5
+		summarizeBy: none
+		sourceColumn: FechaRequerida
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FechaEnvio
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		sourceProviderType: date
+		lineageTag: 54cf7a3b-ee03-4d4c-ba8c-6285bffd7f3f
+		summarizeBy: none
+		sourceColumn: FechaEnvio
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Cantidad
+		dataType: int64
+		isHidden
+		lineageTag: b39ed18c-e365-4100-96f5-a78c671ae17c
+		summarizeBy: none
+		sourceColumn: Cantidad
+
+	column ImporteBruto
+		dataType: double
+		isHidden
+		sourceProviderType: decimal(19, 4)
+		lineageTag: 06eb6d5d-f269-4ec6-bb0f-0f761909078d
+		summarizeBy: sum
+		sourceColumn: ImporteBruto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ImporteDescuento
+		dataType: double
+		isHidden
+		sourceProviderType: decimal(19, 4)
+		lineageTag: 25034d30-b753-4733-a96e-7d484b3f862b
+		summarizeBy: sum
+		sourceColumn: ImporteDescuento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ImporteNeto
+		dataType: double
+		isHidden
+		sourceProviderType: decimal(19, 4)
+		lineageTag: 3bc694cf-80df-4b1b-8662-95c3479274ef
+		summarizeBy: sum
+		sourceColumn: ImporteNeto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Ventas = m
+		mode: directQuery
+		source =
+				let
+				    Origen = Sql.Database("127.0.0.1,1436", "BikeStoresDW", [CreateNavigationProperties=false]),
+				    Datos = Origen{[Schema="dw", Item="vReporteVentas"]}[Data]
+				in
+				    Datos
+

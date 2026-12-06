@@ -1,0 +1,97 @@
+table Inventario
+	lineageTag: 018596fa-3e6b-491a-b6de-927850f62c20
+
+	measure 'Unidades en inventario' = SUM(Inventario[Cantidad])
+		formatString: #,##0
+		lineageTag: 9b46d6e6-5f5b-4dce-9088-226b4b88ba08
+
+	measure 'Productos con stock' = CALCULATE(DISTINCTCOUNT(Inventario[ProductoID]), KEEPFILTERS(Inventario[Cantidad] > 0))
+		formatString: #,##0
+		lineageTag: 3b85a06c-b719-4454-9d0e-1ebe4c0b8909
+
+	measure 'Tiendas con stock' = CALCULATE(DISTINCTCOUNT(Inventario[TiendaID]), KEEPFILTERS(Inventario[Cantidad] > 0))
+		formatString: #,##0
+		lineageTag: 5e21d27f-4c7d-4838-b873-b6418d5617fb
+
+	measure 'Fecha de captura' = FORMAT(CALCULATE(MAX(Inventario[FechaCaptura]), REMOVEFILTERS(Inventario)), "dd/MM/yyyy")
+		formatString: General
+		lineageTag: c9ba4792-0d0a-464f-8de8-edf483a2e324
+
+	measure 'Existencias visibles' = FORMAT([Unidades en inventario], "#,##0")
+		isHidden
+
+	column FechaCaptura
+		dataType: dateTime
+		isNullable: false
+		formatString: dd/MM/yyyy
+		sourceProviderType: date
+		lineageTag: 869a3f10-35a1-46f0-8b65-4dcdbe5cda8e
+		summarizeBy: none
+		sourceColumn: FechaCaptura
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProductoID
+		dataType: int64
+		isHidden
+		lineageTag: f0f82e30-ccbc-4c9d-8204-7f166f5eb2d1
+		summarizeBy: none
+		sourceColumn: ProductoID
+
+	column Producto
+		dataType: string
+		lineageTag: b172b866-72b3-4a01-831a-75a5531b376a
+		summarizeBy: none
+		sourceColumn: Producto
+
+	column Marca
+		dataType: string
+		lineageTag: f9bda9a9-2922-41bf-afcf-65b4708bf5ba
+		summarizeBy: none
+		sourceColumn: Marca
+
+	column Categoria
+		dataType: string
+		lineageTag: 3cd89437-b2eb-4216-b0eb-772970fd4a97
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column TiendaID
+		dataType: int64
+		isHidden
+		lineageTag: 3487e97f-fb3b-4414-9ad7-baabb9203ba1
+		summarizeBy: none
+		sourceColumn: TiendaID
+
+	column Tienda
+		dataType: string
+		lineageTag: ed178602-0a98-4888-98de-0bf2483f1e84
+		summarizeBy: none
+		sourceColumn: Tienda
+
+	column Cantidad
+		dataType: int64
+		isHidden
+		lineageTag: 04c0291f-d07f-43ec-8cd0-c668bbae171c
+		summarizeBy: none
+		sourceColumn: Cantidad
+
+	column CapturadoEn
+		dataType: dateTime
+		isHidden
+		formatString: dd/MM/yyyy
+		lineageTag: cf4753e0-98d0-4076-a5b2-e0852c0b00b2
+		summarizeBy: none
+		sourceColumn: CapturadoEn
+
+	partition Inventario = m
+		mode: directQuery
+		source =
+				let
+				    Origen = Sql.Database("127.0.0.1,1436", "BikeStoresDW", [CreateNavigationProperties=false]),
+				    Datos = Origen{[Schema="dw", Item="vReporteInventarioActual"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table
+

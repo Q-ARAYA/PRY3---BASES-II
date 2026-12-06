@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "BikeStores"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fa0e72c3-d011-49af-bb69-3c0261779bc3"
+  }
+}

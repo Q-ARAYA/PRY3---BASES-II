@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
-const servidor=process.argv[2]||'localhost,1436';
-if(!/^localhost,\d{1,5}$/.test(servidor))throw Error('Indicar localhost,PUERTO.');
+if(fs.existsSync(path.join(root,'BikeStores.SemanticModel','definition')))throw Error('Desktop guardó el modelo en TMDL. Para conservar sus cambios no se regenerará este proyecto. Usar una copia nueva de la carpeta para generar el diseño inicial.');
+const servidor=process.argv[2]||'127.0.0.1,1436';
+if(!/^(localhost|127\.0\.0\.1),\d{1,5}$/.test(servidor))throw Error('Indicar localhost,PUERTO.');
 const schema=(type,v)=>`https://developer.microsoft.com/json-schemas/fabric/item/report/definition/${type}/${v}/schema.json`;
 const write=(p,v)=>{const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify(v,null,2)+'\n')};
 const report='BikeStores.Report',model='BikeStores.SemanticModel';
@@ -24,6 +25,7 @@ const ventas=tabla('Ventas','vReporteVentas',[
 const inventario=tabla('Inventario','vReporteInventarioActual',[
  column('FechaCaptura','dateTime'),column('ProductoID','int64',true),column('Producto'),column('Marca'),column('Categoria'),column('TiendaID','int64',true),column('Tienda'),column('Cantidad','int64',true),column('CapturadoEn','dateTime',true)
 ],[measure('Unidades en inventario','SUM(Inventario[Cantidad])'),measure('Productos con stock','CALCULATE(DISTINCTCOUNT(Inventario[ProductoID]), KEEPFILTERS(Inventario[Cantidad] > 0))'),measure('Tiendas con stock','CALCULATE(DISTINCTCOUNT(Inventario[TiendaID]), KEEPFILTERS(Inventario[Cantidad] > 0))'),measure('Fecha de captura','FORMAT(CALCULATE(MAX(Inventario[FechaCaptura]), REMOVEFILTERS(Inventario)), "dd/MM/yyyy")','General')]);
+inventario.measures.push(measure('Existencias visibles','FORMAT([Unidades en inventario], "#,##0")','General',true));
 write(`${model}/model.bim`,{name:'BikeStores',compatibilityLevel:1567,model:{culture:'es-CR',defaultPowerBIDataSourceVersion:'powerBI_V3',discourageImplicitMeasures:true,tables:[ventas,inventario],annotations:[{name:'PBI_TimeIntelligenceEnabled',value:'0'}]}});
 
 const version={visual:'2.3.0',page:'2.0.0',report:'3.0.0'};
@@ -50,7 +52,7 @@ function chart(page,id,table,column,m,title,x,y,width=448,height=248,line=false,
  const p=`${report}/definition/pages/${page}/visuals/${id}/visual.json`;const o=JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
  o.visual.query.sortDefinition={sort:[{field:field(table,line?column:m,!line),direction:line?'Ascending':'Descending'}]};write(p,o);
 }
-for(const [name,displayName] of [['ventas','Ventas'],['inventario','Inventario']])write(`${report}/definition/pages/${name}/page.json`,{$schema:schema('page','2.0.0'),name,displayName,displayOption:'FitToPage',width:1440,height:860,objects:{background:[{properties:{color:fill('#F3F6FA'),transparency:lit(0)}}]}});
+for(const [name,displayName] of [['ventas','Ventas'],['inventario','Inventario']])write(`${report}/definition/pages/${name}/page.json`,{$schema:schema('page','2.0.0'),name,displayName,displayOption:name==='ventas'?'FitToWidth':'FitToPage',width:1440,height:name==='ventas'?1180:860,objects:{background:[{properties:{color:fill('#F3F6FA'),transparency:lit(0)}}]}});
 text('ventas','titulo_ventas','BIKESTORES | Ventas','Importes netos, unidades y órdenes. Filtra por cliente, marca, fechas y estado.','#2563EB');
 slicer('ventas','filtro_cliente','Ventas','Cliente','Cliente',24,400);
 slicer('ventas','filtro_marca','Ventas','Marca','Marca',440,250);
@@ -66,4 +68,7 @@ slicer('inventario','filtro_marca_inventario','Inventario','Marca','Marca',968,4
 ['Unidades en inventario','Productos con stock','Tiendas con stock','Fecha de captura'].forEach((m,i)=>card('inventario',`kpi_inventario_${i}`,'Inventario',m,24+i*354,330));
 [['Categoria','Existencias por categoría'],['Marca','Existencias por marca'],['Tienda','Existencias por sucursal']].forEach(([col,title],i)=>chart('inventario',`grafico_inventario_${i}`,'Inventario',col,'Unidades en inventario',title,24+i*472,302,448,240,false,'#0D9488'));
 visual('inventario','detalle_inventario','tableEx','Detalle de existencias por producto y sucursal',24,562,1392,260,{Values:[...['Tienda','Producto','Marca','Categoria'].map(n=>projection('Inventario',n)),projection('Inventario','Unidades en inventario',true)]},{grid:[{properties:{rowPadding:lit(5)}}],columnHeaders:[{properties:{fontSize:lit(11)}}],values:[{properties:{fontSize:lit(10)}}]});
+visual('ventas','detalle_ventas','tableEx','Detalle: importes y unidades por producto, cliente, tienda, empleado y categoría',24,842,1392,310,{Values:[...['Producto','Cliente','Tienda','Empleado','Categoria'].map(n=>projection('Ventas',n)),...['Ventas netas','Unidades vendidas','Ordenes'].map(n=>projection('Ventas',n,true))]},{grid:[{properties:{rowPadding:lit(5)}}],columnHeaders:[{properties:{fontSize:lit(11)}}],values:[{properties:{fontSize:lit(10)}}]});
+for(let i=0;i<6;i++){const f=path.join(root,report,'definition/pages/ventas/visuals',`grafico_ventas_${i}`,'visual.json');const v=JSON.parse(fs.readFileSync(f,'utf8'));v.visual.query.queryState.Tooltips={projections:[projection('Ventas','Unidades vendidas',true),projection('Ventas','Ordenes',true)]};write(path.relative(root,f),v);}
+const k=path.join(root,report,'definition/pages/inventario/visuals/kpi_inventario_0/visual.json');const kv=JSON.parse(fs.readFileSync(k,'utf8'));kv.visual.query.queryState.Values.projections=[projection('Inventario','Existencias visibles',true)];write(path.relative(root,k),kv);
 console.log('Proyecto Power BI generado: BikeStores.pbip, dos dashboards y conexión DirectQuery sin credenciales.');
