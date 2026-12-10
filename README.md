@@ -107,14 +107,11 @@ vuelve a quedar pendiente si cambia la definición del reporte.
 
 | Archivo o carpeta | Contenido |
 | --- | --- |
-| `compose.yaml` | SQL Server en Linux y almacenamiento persistente. |
-| `proyecto.sh` | Comandos de administración y consulta desde WSL. |
 | `sql/` | Origen, modelo dimensional, cargas, reglas SCD, auditoría y vistas. |
 | `ssis/` | Paquetes, ejecución, programación y pruebas del ETL. |
 | `ssas/` | Modelo, publicación, procesamiento y consultas MDX del cubo. |
 | `powerbi/` | Dashboards de Ventas e Inventario y modelo de datos. |
 | `iniciar-reportes.ps1` | Arranque de la sesión de demostración. |
-| `verificar-entrega.ps1` | Comprobación integral de los componentes. |
 
 ## Supuestos y decisiones de diseño
 
@@ -125,7 +122,7 @@ vuelve a quedar pendiente si cambia la definición del reporte.
 
 ## Prompts Utilizados
 
-no debo conectar ole db command a ole db destination?
+- no debo conectar ole db command a ole db destination?
 
 
 No. OLE DB Command va al final de la rama de actualización. El UPDATE que configuraste ahí ya escribe directamente en dw.DimTienda.
@@ -138,7 +135,7 @@ Dejá la salida de OLE DB Command sin conectar. Si la conectaras al OLE DB Desti
 
 ##
 
-Este lookup esta bien conectado?
+- Este lookup esta bien conectado?
 
 Sí, el Lookup está bien conectado para el SCD tipo 2 de Clientes.
 - Lookup No Match Output → OLE DB Destination inserta los clientes que no tienen una versión vigente en el almacén.
@@ -148,7 +145,7 @@ La captura muestra que los 1.445 clientes encontraron coincidencia y solo 1 pas�
 
 ##
 
-el orquestador deberia tener la validacion de carga inicial y actualizacion no? no es necesario reemplazarlo en dos?
+- el orquestador deberia tener la validacion de carga inicial y actualizacion no? no es necesario reemplazarlo en dos?
 
 Tu proyecto necesita realizar la carga inicial y las actualizaciones, y puede hacer ambas con un solo Orquestador.dtsx.
 Primera ejecución: se insertan los clientes
@@ -169,7 +166,7 @@ Imaginá que una corrida carga Tiendas y después falla en Empleados. Cuando vol
 
 ##
 
-que debo hacer diferente en el flujo de paquetes para que se aplique correctamente el scd2 y en clientes y no sea un scd tipo 1 como los anteriores?
+- que debo hacer diferente en el flujo de paquetes para que se aplique correctamente el scd2 y en clientes y no sea un scd tipo 1 como los anteriores?
 
 a diferencia con Tiendas o Empleados está en lo que hace OLE DB Command cuando recibe un cliente modificado.
 Cuando cambia un atributo	SCD1, como Tiendas	SCD2, como Clientes
@@ -189,7 +186,7 @@ La forma de comprobarlo es mirar el resultado en SSMS. Si cambiás el correo y v
 
 ##
 
-pienso que la mejor opcion es seleccionar clientes como scd2 y la otra inventario pero no se si en vez de inventario seleccionar productos
+- pienso que la mejor opcion es seleccionar clientes como scd2 y la otra inventario pero no se si en vez de inventario seleccionar productos
 
 Para BikeStores, elegiría DimCliente y DimProducto como las dos dimensiones SCD tipo 2. Sus atributos pueden cambiar con el tiempo, y conservar sus versiones permite explicar con qué información se registraron las ventas anteriores. El enunciado exige al menos dos dimensiones SCD2 y deja abierta la elección de cuáles usar.
 Clientes: conservar el contexto de las ventas anteriores
@@ -218,7 +215,7 @@ Las dos filas responden a la pregunta «¿cuántas unidades había en esta tiend
 
 ##
 
-ok primero me dio error en empleados porque no habia puesto correctamente la tabla integral y ahora da error el cargartiendas, supongo porque ya se cargo en la anterior ejecucion entonces al intentar de nuvo aparece el error, que podemos hacer en ese caso?
+- ok primero me dio error en empleados porque no habia puesto correctamente la tabla integral y ahora da error el cargartiendas, supongo porque ya se cargo en la anterior ejecucion entonces al intentar de nuvo aparece el error, que podemos hacer en ese caso?
 
 Para volver a probar el orquestador completo, basta con vaciar dw.DimTienda en Integral y ejecutarlo de nuevo. Así podés conservar todas las conexiones que acabás de configurar.
 1. Salí de depuración con Shift+F5 y guardá la corrección de Empleados.
