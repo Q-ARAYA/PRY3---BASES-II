@@ -223,3 +223,96 @@ Para volver a probar el orquestador completo, basta con vaciar dw.DimTienda en I
    DELETE FROM BikeStoresDW_IntegralSSIS.dw.DimTienda;
 3. Volvé a Visual Studio y hacé clic derecho en Orquestador.dtsx → Ejecutar paquete.
 Este reinicio es para la prueba de carga inicial. La actualización que vamos a entregar debe poder repetirse sobre datos existentes sin duplicar filas ni versiones.
+
+##
+
+- como crear el paquete calendario
+
+1. Creá CargarCalendario.dtsx con el mismo ProtectionLevel del proyecto. Agregá Data Flow Task → OLE DB Source.
+2. En el origen, elegí la conexión a BikeStores y el modo Comando SQL. Pegá esta consulta. Genera una fila por día desde la fecha más antigua de las órdenes hasta la última fecha registrada o el día de la captura de inventario en Costa Rica, lo que quede más adelante.
+WITH Limites AS (
+    SELECT MIN(Fecha) AS Inicio, MAX(Fecha) AS Fin
+    FROM (
+        SELECT order_date AS Fecha FROM sales.orders
+        UNION ALL SELECT required_date FROM sales.orders
+        UNION ALL SELECT shipped_date FROM sales.orders
+        UNION ALL SELECT CONVERT(date, DATEADD(hour, -6, SYSUTCDATETIME()))
+    ) AS FechasOrigen
+),
+Calendario AS (
+    SELECT Inicio AS Fecha FROM Limites
+    UNION ALL
+    SELECT DATEADD(day, 1, c.Fecha)
+    FROM Calendario AS c
+    CROSS JOIN Limites AS l
+    WHERE c.Fecha < l.Fin
+)
+SELECT
+    CONVERT(int, CONVERT(char(8), Fecha, 112)) AS FechaKey,
+    Fecha,
+    CONVERT(smallint, YEAR(Fecha)) AS Anio,
+    CONVERT(tinyint, MONTH(Fecha)) AS Mes,
+    CONVERT(tinyint, DAY(Fecha)) AS Dia,
+    CONVERT(tinyint, DATEPART(quarter, Fecha)) AS Trimestre,
+    CONVERT(nvarchar(10), CHOOSE(MONTH(Fecha),
+        N'Enero', N'Febrero', N'Marzo', N'Abril', N'Mayo', N'Junio',
+        N'Julio', N'Agosto', N'Septiembre', N'Octubre', N'Noviembre',
+        N'Diciembre')) AS NombreMes
+FROM Calendario
+OPTION (MAXRECURSION 0)
+
+Guardá y ejecutá solo CargarCalendario.dtsx. En Progreso, verificá que el destino haya escrito filas y que la ejecución termine en verde.
+
+##
+
+- Paquete inventario
+
+el último paquete que falta adaptar. La regla es una fila por fecha, tienda y producto. Si la combinación ya existe y cambió el stock, actualizamos la captura de ese día. Las capturas de fechas anteriores se conservan.
+1. Detectá si la captura ya existe
+En CargarInventario.dtsx, agregá un Lookup después del Lookup de Producto y antes del destino. En General, elegí Redirigir filas a la salida sin coincidencia. En Conexión, usá BikeStoresDW_IntegralSSIS y pegá:
+SELECT FechaKey, TiendaKey, ProductoID,
+       ProductoKey AS ProductoKeyActual,
+       Cantidad AS CantidadActual
+FROM dw.FactInventario
+En Columnas, hacé tres uniones: FechaKey → FechaKey, TiendaKey → TiendaKey y ProductoID → ProductoID. Marcá como salidas ProductoKeyActual y CantidadActual. Conectá la salida sin coincidencia al OLE DB Destination existente.
+2. Actualizá las capturas que cambiaron
+Conectá la salida de coincidencias a Conditional Split. Creá la salida InventarioModificado con esta condición:
+([Cantidad] != [CantidadActual])
+|| ([ProductoKey] != [ProductoKeyActual])
+Configurá OLE DB Command, Guardá y ejecutá solo CargarInventario.dtsx si Calendario ya incluye la fecha de hoy. Si cambió el día desde la última prueba, primero ejecutá CargarCalendario.dtsx. Para una fecha nueva, Inventario debería insertar 939 filas. Para una fecha ya cargada, debería insertar 0 y actualizar solo las capturas que cambiaron. Una segunda corrida el mismo día, con el origen igual, debe quedar en verde con 0 inserciones y 0 modificaciones.
+
+##
+
+TITLE: Microsoft Visual Studio
+------------------------------
+
+Error en Data Flow Task [Conditional Split [277]]: Attempt to find the input column named "FechaOrdenKeyActual" failed with error code 0xC0010009. The input column specified was not found in the input column collection.
+
+Error en Data Flow Task [Conditional Split [277]]: Attempt to parse the expression "([Cantidad] != [CantidadActual])
+|| ([PrecioUnitario] != [PrecioUnitarioActual])
+|| ([TasaDescuento] != [TasaDescuentoActual])
+|| ([FechaOrdenKey] != [FechaOrdenKeyActual])
+|| ([FechaRequeridaKey] != [FechaRequeridaKeyActual])
+|| ((ISNULL([FechaEnvioKey]) || ISNULL([FechaEnvioKeyActual]))
+    ? (ISNULL([FechaEnvioKey]) != ISNULL([FechaEnvioKeyActual]))
+    : ([FechaEnvioKey] != [FechaEnvioKeyActual]))" failed and returned error code 0xC00470A2. The expression cannot be parsed. It might contain invalid elements or it might not be well-formed. There may also be an out-of-memory error.
+
+Ahora el error señala una columna concreta: FechaOrdenKeyActual todavía no llega al Conditional Split. Hay que sacarla del último Lookup, Buscar línea existente.
+1. Cerrá el aviso con OK y abrí el Lookup Buscar línea existente. Es el que consulta dw.FactVenta, justo antes de Conditional Split.
+2. En Conexión, verificá que tu SELECT incluya estas tres columnas:
+   FechaOrdenKey AS FechaOrdenKeyActual,
+   FechaRequeridaKey AS FechaRequeridaKeyActual,
+   FechaEnvioKey AS FechaEnvioKeyActual
+3. Entrá a Columnas. En la lista de la derecha, marcá las tres casillas FechaOrdenKeyActual, FechaRequeridaKeyActual y FechaEnvioKeyActual. Verificá que aparezcan en la cuadrícula inferior como columnas de salida y pulsá Aceptar.
+Volvé a Conditional Split y expandí la carpeta Columnas. Si las tres aparecen ahí, la expresión del mensaje anterior ya puede usarlas. Si todavía no aparecen, reconectá la flecha Salida de coincidencias del Lookup al Conditional Split para refrescar su entrada.
+
+##
+
+- en ventasModificadas no cambia todos los valores
+
+En VentasModificadas, agregá esto al final de la condición que ya tenés. La última comparación también detecta cuando una fecha de envío pasa de NULL a una fecha o viceversa.
+|| ([FechaOrdenKey] != [FechaOrdenKeyActual])
+|| ([FechaRequeridaKey] != [FechaRequeridaKeyActual])
+|| ((ISNULL([FechaEnvioKey]) || ISNULL([FechaEnvioKeyActual]))
+    ? (ISNULL([FechaEnvioKey]) != ISNULL([FechaEnvioKeyActual]))
+    : ([FechaEnvioKey] != [FechaEnvioKeyActual]))
