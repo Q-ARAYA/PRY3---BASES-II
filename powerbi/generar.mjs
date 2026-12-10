@@ -17,7 +17,7 @@ write(`${model}/definition.pbism`,{$schema:'https://developer.microsoft.com/json
 const column=(name,type='string',hide=false)=>({name,dataType:type,sourceColumn:name,summarizeBy:'none',...(hide?{isHidden:true}:{}),...(type==='dateTime'?{formatString:'dd/MM/yyyy'}:{})});
 const measure=(name,expression,formatString='#,##0',hidden=false)=>({name,expression,formatString,...(hidden?{isHidden:true}:{})});
 const tabla=(name,vista,columns,measures)=>({name,columns,measures,partitions:[{name,mode:'directQuery',source:{type:'m',expression:[
- 'let',`    Origen = Sql.Database("${servidor}", "BikeStoresDW", [CreateNavigationProperties=false]),`,
+ 'let',`    Origen = Sql.Database("${servidor}", "BikeStoresDW_IntegralSSIS", [CreateNavigationProperties=false]),`,
  `    Datos = Origen{[Schema="dw", Item="${vista}"]}[Data]`,'in','    Datos']}}]});
 const ventas=tabla('Ventas','vReporteVentas',[
  column('VentaKey','int64',true),column('OrdenID','int64',true),column('ProductoID','int64',true),column('Producto'),column('Marca'),column('Categoria'),column('ClienteID','int64',true),column('Cliente'),column('EmpleadoID','int64',true),column('Empleado'),column('TiendaID','int64',true),column('Tienda'),column('Estado'),column('FechaOrden','dateTime'),column('FechaRequerida','dateTime'),column('FechaEnvio','dateTime'),column('Cantidad','int64',true),column('ImporteBruto','decimal',true),column('ImporteDescuento','decimal',true),column('ImporteNeto','decimal',true)

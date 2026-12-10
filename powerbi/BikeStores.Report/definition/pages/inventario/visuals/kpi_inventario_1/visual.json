@@ -4,10 +4,10 @@
   "position": {
     "x": 378,
     "y": 182,
-    "z": 22,
+    "z": 5000,
     "height": 100,
     "width": 330,
-    "tabOrder": 23
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -163,23 +163,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "074ecc21f88a42b430e3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Inventario"
-              }
-            },
-            "Property": "Productos con stock"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

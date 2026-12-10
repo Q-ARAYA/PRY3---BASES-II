@@ -1,16 +1,154 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "detalle_ventas",
   "position": {
     "x": 24,
     "y": 842,
-    "width": 1392,
+    "z": 17000,
     "height": 310,
-    "z": 30,
-    "tabOrder": 31
+    "width": 1392,
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Producto"
+                }
+              },
+              "queryRef": "Ventas.Producto",
+              "nativeQueryRef": "Producto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Cliente"
+                }
+              },
+              "queryRef": "Ventas.Cliente",
+              "nativeQueryRef": "Cliente"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Tienda"
+                }
+              },
+              "queryRef": "Ventas.Tienda",
+              "nativeQueryRef": "Tienda"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Empleado"
+                }
+              },
+              "queryRef": "Ventas.Empleado",
+              "nativeQueryRef": "Empleado"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Categoria"
+                }
+              },
+              "queryRef": "Ventas.Categoria",
+              "nativeQueryRef": "Categoria"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Ventas netas"
+                }
+              },
+              "queryRef": "Ventas.Ventas netas",
+              "nativeQueryRef": "Ventas netas",
+              "format": "G"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Unidades vendidas"
+                }
+              },
+              "queryRef": "Ventas.Unidades vendidas",
+              "nativeQueryRef": "Unidades vendidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Ordenes"
+                }
+              },
+              "queryRef": "Ventas.Ordenes",
+              "nativeQueryRef": "Ordenes"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Ventas"
+                  }
+                },
+                "Property": "Ventas netas"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
     "objects": {
       "grid": [
         {
@@ -48,6 +186,136 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "144.50581500487672D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Ventas.Ventas netas"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "211.54306075049095D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Ventas.Empleado"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "129.74014178877871D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Ventas.Categoria"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "212.38867000477296D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Ventas.Cliente"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "173.91152605806843D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Ventas.Tienda"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "249.0830133108666D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Ventas.Producto"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "147.52288661992483D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Ventas.Unidades vendidas"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99.5143891432633D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Ventas.Ordenes"
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Ventas.Ventas netas"
           }
         }
       ]
@@ -135,126 +403,39 @@
           }
         }
       ]
-    },
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "Producto"
-                }
-              },
-              "queryRef": "Ventas.Producto",
-              "nativeQueryRef": "Producto"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "06a2b43181255523e966",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Ventas"
+              }
             },
+            "Property": "Categoria"
+          }
+        },
+        "type": "Categorical",
+        "objects": {
+          "general": [
             {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
                     }
-                  },
-                  "Property": "Cliente"
+                  }
                 }
-              },
-              "queryRef": "Ventas.Cliente",
-              "nativeQueryRef": "Cliente"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "Tienda"
-                }
-              },
-              "queryRef": "Ventas.Tienda",
-              "nativeQueryRef": "Tienda"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "Empleado"
-                }
-              },
-              "queryRef": "Ventas.Empleado",
-              "nativeQueryRef": "Empleado"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "Categoria"
-                }
-              },
-              "queryRef": "Ventas.Categoria",
-              "nativeQueryRef": "Categoria"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "Ventas netas"
-                }
-              },
-              "queryRef": "Ventas.Ventas netas",
-              "nativeQueryRef": "Ventas netas"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "Unidades vendidas"
-                }
-              },
-              "queryRef": "Ventas.Unidades vendidas",
-              "nativeQueryRef": "Unidades vendidas"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "Ordenes"
-                }
-              },
-              "queryRef": "Ventas.Ordenes",
-              "nativeQueryRef": "Ordenes"
+              }
             }
           ]
         }
       }
-    }
+    ]
   }
 }

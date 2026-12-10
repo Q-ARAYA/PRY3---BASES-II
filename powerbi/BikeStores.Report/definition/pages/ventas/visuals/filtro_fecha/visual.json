@@ -4,10 +4,10 @@
   "position": {
     "x": 706,
     "y": 82,
-    "z": 3,
+    "z": 3000,
     "height": 82,
     "width": 420,
-    "tabOrder": 4
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "slicer",
@@ -151,23 +151,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "a5ea0106183fb97704d0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Ventas"
-              }
-            },
-            "Property": "FechaOrden"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

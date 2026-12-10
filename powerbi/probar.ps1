@@ -2,12 +2,12 @@
 $ErrorActionPreference='Stop';[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $raiz=Split-Path $PSScriptRoot -Parent
 . (Join-Path $raiz 'ssis\registro.ps1')
-$ctx=ContextoRegistro $raiz;$sql=AbrirRegistro $ctx;$lector=$null;$n=0
+$ctx=ContextoRegistro $raiz;$sql=AbrirRegistro $ctx;$sql.ChangeDatabase('BikeStoresDW_IntegralSSIS');$lector=$null;$n=0
 function OK([bool]$v,[string]$m){if(!$v){throw $m};$script:n++;Write-Output ('OK: '+$m)}
 function Tabla([string]$s,[hashtable]$p=@{}){return ,(ConsultaRegistro $sql $s $p)}
 try{
  $d=@{};Get-Content -LiteralPath (Join-Path $raiz '.env.ssas')|ForEach-Object{if($_ -match '^([A-Z_]+)=(.*)$'){$d[$matches[1]]=$matches[2]}}
- $b=New-Object Data.SqlClient.SqlConnectionStringBuilder($sql.ConnectionString);$b['User ID']='bikestores_ssas';$b['Password']=$d.SSAS_SQL_PASSWORD
+ $b=New-Object Data.SqlClient.SqlConnectionStringBuilder($sql.ConnectionString);$b['Initial Catalog']=$sql.Database;$b['User ID']='bikestores_ssas';$b['Password']=$d.SSAS_SQL_PASSWORD
  $lector=New-Object Data.SqlClient.SqlConnection($b.ConnectionString);$lector.Open()
  $ventas=ConsultaRegistro $lector 'SELECT SUM(CONVERT(bigint,Cantidad)) AS Unidades,SUM(ImporteBruto) AS Bruto,SUM(ImporteDescuento) AS Descuento,SUM(ImporteNeto) AS Neto,COUNT_BIG(*) AS Lineas,COUNT(DISTINCT OrdenID) AS Ordenes FROM dw.vReporteVentas;'
  $origen=Tabla 'SELECT SUM(CONVERT(bigint,quantity)) AS Unidades,SUM(CONVERT(decimal(19,4),quantity*list_price)) AS Bruto,SUM(CONVERT(decimal(19,4),quantity*list_price*discount)) AS Descuento,SUM(CONVERT(decimal(19,4),quantity*list_price*(1-discount))) AS Neto,COUNT_BIG(*) AS Lineas,COUNT(DISTINCT order_id) AS Ordenes FROM BikeStores.sales.order_items;'

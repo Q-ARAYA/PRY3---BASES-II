@@ -1,16 +1,38 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "kpi_ventas_1",
   "position": {
     "x": 258,
     "y": 182,
-    "width": 222,
+    "z": 6000,
     "height": 100,
-    "z": 6,
-    "tabOrder": 7
+    "width": 222,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Unidades vendidas"
+                }
+              },
+              "queryRef": "Ventas.Unidades vendidas",
+              "nativeQueryRef": "Unidades vendidas"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
       "labels": [
         {
@@ -140,28 +162,6 @@
           }
         }
       ]
-    },
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "Unidades vendidas"
-                }
-              },
-              "queryRef": "Ventas.Unidades vendidas",
-              "nativeQueryRef": "Unidades vendidas"
-            }
-          ]
-        }
-      }
     }
   }
 }

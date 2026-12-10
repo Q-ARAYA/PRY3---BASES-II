@@ -1,16 +1,38 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "kpi_ventas_0",
   "position": {
     "x": 24,
     "y": 182,
-    "width": 222,
+    "z": 5000,
     "height": 100,
-    "z": 5,
-    "tabOrder": 6
+    "width": 222,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Ventas netas"
+                }
+              },
+              "queryRef": "Ventas.Ventas netas",
+              "nativeQueryRef": "Ventas netas"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
       "labels": [
         {
@@ -140,28 +162,6 @@
           }
         }
       ]
-    },
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "Ventas netas"
-                }
-              },
-              "queryRef": "Ventas.Ventas netas",
-              "nativeQueryRef": "Ventas netas"
-            }
-          ]
-        }
-      }
     }
   }
 }

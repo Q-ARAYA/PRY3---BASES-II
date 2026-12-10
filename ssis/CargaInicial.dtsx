@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="12/1/2026 3:54:17 PM"
@@ -8,13 +8,13 @@
   DTS:Description="Ocho flujos SSIS, nombres completos y publicacion atomica del DW. Carga inicial, no incremental."
   DTS:DTSID="{0EB79431-62D3-4327-B994-3A64481DBF3D}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="16.0.1000.6"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="5130"
   DTS:MaxConcurrentExecutables="1"
   DTS:ObjectName="CargaInicialBikeStores"
-  DTS:ProtectionLevel="0"
   DTS:TransactionOption="0"
-  DTS:VersionGUID="{3B29B85C-BED7-4649-8D07-87EB91903159}">
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{F6705CBD-A5F6-47E6-BE71-724581BFC03B}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -28,7 +28,7 @@
           DTS:Retain="True"
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=127.0.0.1,1436;User ID=sa;Initial Catalog=BikeStoresDW;Provider=MSOLEDBSQL;Connect Timeout=10;Use Encryption for Data=True;Trust Server Certificate=True;" />
+          DTS:ConnectionString="Data Source=127.0.0.1,1436;User ID=sa;Initial Catalog=BikeStoresDW;Provider=MSOLEDBSQL19.1;Connect Timeout=10;Use Encryption for Data=True;Trust Server Certificate=True;Application Name=SSIS-CargaInicialBikeStores-{3048ED23-0078-4587-B3D3-D76F558CE002}Destino BikeStoresDW;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -41,7 +41,7 @@
           DTS:Retain="True"
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=127.0.0.1,1436;User ID=sa;Initial Catalog=BikeStores;Provider=MSOLEDBSQL;Connect Timeout=10;Use Encryption for Data=True;Trust Server Certificate=True;" />
+          DTS:ConnectionString="Data Source=tcp:127.0.0.1,1436;User ID=sa;Initial Catalog=BikeStores;Provider=MSOLEDBSQL19.1;Connect Timeout=10;Use Encryption for Data=True;Trust Server Certificate=True;Application Name=SSIS-CargaInicialBikeStores-{061548BD-665E-4337-B6A1-2D9B1584CE93}Origen BikeStores;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
@@ -91,11 +91,6 @@
                   name="Derived Column Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\02 Clientes\Nombre completo.Inputs[Derived Column Input].Columns[ClienteID]"
-                      cachedDataType="i4"
-                      cachedName="ClienteID"
-                      lineageId="Package\02 Clientes\Origen BikeStores.Outputs[OLE DB Source Output].Columns[ClienteID]" />
-                    <inputColumn
                       refId="Package\02 Clientes\Nombre completo.Inputs[Derived Column Input].Columns[Nombre]"
                       cachedDataType="wstr"
                       cachedLength="255"
@@ -107,42 +102,6 @@
                       cachedLength="255"
                       cachedName="Apellidos"
                       lineageId="Package\02 Clientes\Origen BikeStores.Outputs[OLE DB Source Output].Columns[Apellidos]" />
-                    <inputColumn
-                      refId="Package\02 Clientes\Nombre completo.Inputs[Derived Column Input].Columns[Email]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="Email"
-                      lineageId="Package\02 Clientes\Origen BikeStores.Outputs[OLE DB Source Output].Columns[Email]" />
-                    <inputColumn
-                      refId="Package\02 Clientes\Nombre completo.Inputs[Derived Column Input].Columns[Telefono]"
-                      cachedDataType="wstr"
-                      cachedLength="25"
-                      cachedName="Telefono"
-                      lineageId="Package\02 Clientes\Origen BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]" />
-                    <inputColumn
-                      refId="Package\02 Clientes\Nombre completo.Inputs[Derived Column Input].Columns[Direccion]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="Direccion"
-                      lineageId="Package\02 Clientes\Origen BikeStores.Outputs[OLE DB Source Output].Columns[Direccion]" />
-                    <inputColumn
-                      refId="Package\02 Clientes\Nombre completo.Inputs[Derived Column Input].Columns[Ciudad]"
-                      cachedDataType="wstr"
-                      cachedLength="50"
-                      cachedName="Ciudad"
-                      lineageId="Package\02 Clientes\Origen BikeStores.Outputs[OLE DB Source Output].Columns[Ciudad]" />
-                    <inputColumn
-                      refId="Package\02 Clientes\Nombre completo.Inputs[Derived Column Input].Columns[Estado]"
-                      cachedDataType="wstr"
-                      cachedLength="25"
-                      cachedName="Estado"
-                      lineageId="Package\02 Clientes\Origen BikeStores.Outputs[OLE DB Source Output].Columns[Estado]" />
-                    <inputColumn
-                      refId="Package\02 Clientes\Nombre completo.Inputs[Derived Column Input].Columns[CodigoPostal]"
-                      cachedDataType="wstr"
-                      cachedLength="5"
-                      cachedName="CodigoPostal"
-                      lineageId="Package\02 Clientes\Origen BikeStores.Outputs[OLE DB Source Output].Columns[CodigoPostal]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
@@ -158,7 +117,6 @@
                     <outputColumn
                       refId="Package\02 Clientes\Nombre completo.Outputs[Derived Column Output].Columns[NombreCompleto]"
                       dataType="wstr"
-                      description="Nombre y apellidos sin espacios sobrantes"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="511"
@@ -232,7 +190,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT customer_id AS ClienteID,
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT customer_id AS ClienteID,
           CONVERT(nvarchar(255),first_name) AS Nombre, CONVERT(nvarchar(255),last_name) AS Apellidos,
           CONVERT(nvarchar(255),email) AS Email, CONVERT(nvarchar(25),phone) AS Telefono,
           CONVERT(nvarchar(255),street) AS Direccion, CONVERT(nvarchar(50),city) AS Ciudad,
@@ -511,7 +469,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -738,7 +696,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT p.product_id AS ProductoID, CONVERT(nvarchar(255),p.product_name) AS NombreProducto,
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT p.product_id AS ProductoID, CONVERT(nvarchar(255),p.product_name) AS NombreProducto,
           p.brand_id AS MarcaID, CONVERT(nvarchar(255),b.brand_name) AS Marca,
           p.category_id AS CategoriaID, CONVERT(nvarchar(255),c.category_name) AS Categoria,
           p.model_year AS AnioModelo, p.list_price AS PrecioLista
@@ -990,7 +948,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1208,7 +1166,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT store_id AS TiendaID, CONVERT(nvarchar(255),store_name) AS NombreTienda,
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT store_id AS TiendaID, CONVERT(nvarchar(255),store_name) AS NombreTienda,
           CONVERT(nvarchar(25),phone) AS Telefono, CONVERT(nvarchar(255),email) AS Email,
           CONVERT(nvarchar(255),street) AS Direccion, CONVERT(nvarchar(255),city) AS Ciudad,
           CONVERT(nvarchar(10),state) AS Estado, CONVERT(nvarchar(5),zip_code) AS CodigoPostal
@@ -1465,7 +1423,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -1676,11 +1634,6 @@
                   name="Derived Column Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\05 Empleados\Nombre completo.Inputs[Derived Column Input].Columns[EmpleadoID]"
-                      cachedDataType="i4"
-                      cachedName="EmpleadoID"
-                      lineageId="Package\05 Empleados\Origen BikeStores.Outputs[OLE DB Source Output].Columns[EmpleadoID]" />
-                    <inputColumn
                       refId="Package\05 Empleados\Nombre completo.Inputs[Derived Column Input].Columns[Nombre]"
                       cachedDataType="wstr"
                       cachedLength="50"
@@ -1692,33 +1645,6 @@
                       cachedLength="50"
                       cachedName="Apellidos"
                       lineageId="Package\05 Empleados\Origen BikeStores.Outputs[OLE DB Source Output].Columns[Apellidos]" />
-                    <inputColumn
-                      refId="Package\05 Empleados\Nombre completo.Inputs[Derived Column Input].Columns[Email]"
-                      cachedDataType="wstr"
-                      cachedLength="255"
-                      cachedName="Email"
-                      lineageId="Package\05 Empleados\Origen BikeStores.Outputs[OLE DB Source Output].Columns[Email]" />
-                    <inputColumn
-                      refId="Package\05 Empleados\Nombre completo.Inputs[Derived Column Input].Columns[Telefono]"
-                      cachedDataType="wstr"
-                      cachedLength="25"
-                      cachedName="Telefono"
-                      lineageId="Package\05 Empleados\Origen BikeStores.Outputs[OLE DB Source Output].Columns[Telefono]" />
-                    <inputColumn
-                      refId="Package\05 Empleados\Nombre completo.Inputs[Derived Column Input].Columns[Activo]"
-                      cachedDataType="bool"
-                      cachedName="Activo"
-                      lineageId="Package\05 Empleados\Origen BikeStores.Outputs[OLE DB Source Output].Columns[Activo]" />
-                    <inputColumn
-                      refId="Package\05 Empleados\Nombre completo.Inputs[Derived Column Input].Columns[TiendaIDOrigen]"
-                      cachedDataType="i4"
-                      cachedName="TiendaIDOrigen"
-                      lineageId="Package\05 Empleados\Origen BikeStores.Outputs[OLE DB Source Output].Columns[TiendaIDOrigen]" />
-                    <inputColumn
-                      refId="Package\05 Empleados\Nombre completo.Inputs[Derived Column Input].Columns[GerenteIDOrigen]"
-                      cachedDataType="i4"
-                      cachedName="GerenteIDOrigen"
-                      lineageId="Package\05 Empleados\Origen BikeStores.Outputs[OLE DB Source Output].Columns[GerenteIDOrigen]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
@@ -1734,7 +1660,6 @@
                     <outputColumn
                       refId="Package\05 Empleados\Nombre completo.Outputs[Derived Column Output].Columns[NombreCompleto]"
                       dataType="wstr"
-                      description="Nombre y apellidos sin espacios sobrantes"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="101"
@@ -1808,7 +1733,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT staff_id AS EmpleadoID,
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT staff_id AS EmpleadoID,
           CONVERT(nvarchar(50),first_name) AS Nombre, CONVERT(nvarchar(50),last_name) AS Apellidos,
           CONVERT(nvarchar(255),email) AS Email, CONVERT(nvarchar(25),phone) AS Telefono,
           CONVERT(bit,active) AS Activo, store_id AS TiendaIDOrigen, manager_id AS GerenteIDOrigen
@@ -2056,7 +1981,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -2265,7 +2190,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT order_id AS OrdenID, order_status AS EstadoCodigo, customer_id AS ClienteID,
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT order_id AS OrdenID, order_status AS EstadoCodigo, customer_id AS ClienteID,
           store_id AS TiendaID, staff_id AS EmpleadoID, order_date AS FechaOrden,
           required_date AS FechaRequerida, shipped_date AS FechaEnvio FROM sales.orders</property>
                 <property
@@ -2499,7 +2424,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -2707,7 +2632,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT order_id AS OrdenID, item_id AS NumeroLinea, product_id AS ProductoID,
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT order_id AS OrdenID, item_id AS NumeroLinea, product_id AS ProductoID,
           quantity AS Cantidad, list_price AS PrecioUnitario, discount AS TasaDescuento FROM sales.order_items</property>
                 <property
                   dataType="System.String"
@@ -2916,7 +2841,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -3112,7 +3037,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT store_id AS TiendaID, product_id AS ProductoID, quantity AS Cantidad
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT store_id AS TiendaID, product_id AS ProductoID, quantity AS Cantidad
           FROM production.stocks</property>
                 <property
                   dataType="System.String"
@@ -3255,7 +3180,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -3413,7 +3338,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">WITH Limites AS (
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">WITH Limites AS (
           SELECT MIN(Fecha) AS Inicio, MAX(Fecha) AS Fin FROM (
             SELECT order_date AS Fecha FROM sales.orders UNION ALL SELECT required_date FROM sales.orders
             UNION ALL SELECT shipped_date FROM sales.orders WHERE shipped_date IS NOT NULL
@@ -3644,7 +3569,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -3896,4 +3821,753 @@
       DTS:ObjectName="{EA9B60BA-EA16-4636-AC36-FDC021886F12}"
       DTS:To="Package\06 Ordenes" />
   </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="167,42"
+          Id="Package\01 Preparar carga"
+          TopLeft="14,5.5" />
+        <NodeLayout
+          Size="134,42"
+          Id="Package\02 Clientes"
+          TopLeft="30.5,107.5" />
+        <NodeLayout
+          Size="144,42"
+          Id="Package\03 Productos"
+          TopLeft="25.5,209.5" />
+        <NodeLayout
+          Size="133,42"
+          Id="Package\04 Tiendas"
+          TopLeft="31,311.5" />
+        <NodeLayout
+          Size="149,42"
+          Id="Package\05 Empleados"
+          TopLeft="22.0000000000001,413.5" />
+        <NodeLayout
+          Size="136,42"
+          Id="Package\06 Ordenes"
+          TopLeft="29.5000000000001,515.5" />
+        <NodeLayout
+          Size="127,42"
+          Id="Package\07 Lineas"
+          TopLeft="34.0000000000001,617.5" />
+        <NodeLayout
+          Size="143,42"
+          Id="Package\08 Inventario"
+          TopLeft="26.0000000000001,719.5" />
+        <NodeLayout
+          Size="147,42"
+          Id="Package\09 Calendario"
+          TopLeft="24.0000000000001,821.5" />
+        <NodeLayout
+          Size="184,42"
+          Id="Package\10 Publicar y verificar"
+          TopLeft="5.50000000000011,923.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{313AC9D3-5F81-420B-BEBB-2A78EFF1A190\}]"
+          TopLeft="97.5000000000001,761.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{42B95916-4941-4330-874D-83ABA6891FB2\}]"
+          TopLeft="97.5000000000001,659.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{69760201-977E-408F-9415-DF238393C0B3\}]"
+          TopLeft="97.5000000000001,863.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{6CD6F0E2-BDC9-431F-8AFB-C9524E1AA5DA\}]"
+          TopLeft="97.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{98824D83-D7D2-4771-956F-3B0014064D8A\}]"
+          TopLeft="97.5,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{BF215B26-8D49-4212-AF62-CF6A1EE23164\}]"
+          TopLeft="97.5000000000001,557.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{C1C9F5C5-4D73-42F9-A119-D362D6F7E6B1\}]"
+          TopLeft="97.5,251.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{DF5EAE9F-99B5-4E11-B5E6-1C4B5D309DD9\}]"
+          TopLeft="97.0000000000001,353.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{EA9B60BA-EA16-4636-AC36-FDC021886F12\}]"
+          TopLeft="97.0000000000001,455.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\02 Clientes">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="168,42"
+          Id="Package\02 Clientes\Origen BikeStores"
+          TopLeft="12,5.5" />
+        <NodeLayout
+          Size="181,42"
+          Id="Package\02 Clientes\Preparacion Clientes"
+          TopLeft="5.50000000000003,209.5" />
+        <NodeLayout
+          Size="166,42"
+          Id="Package\02 Clientes\Nombre completo"
+          TopLeft="13,107.5" />
+        <EdgeLayout
+          Id="Package\02 Clientes.Paths[OLE DB Source Output]"
+          TopLeft="96,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\02 Clientes.Paths[Derived Column Output]"
+          TopLeft="96,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\02 Clientes\Origen BikeStores">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\02 Clientes\Preparacion Clientes">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\03 Productos">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="191,42"
+          Id="Package\03 Productos\Preparacion Productos"
+          TopLeft="5.50000000000001,107.5" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\03 Productos\Origen BikeStores"
+          TopLeft="17,5.5" />
+        <EdgeLayout
+          Id="Package\03 Productos.Paths[OLE DB Source Output]"
+          TopLeft="101,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\03 Productos\Origen BikeStores">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\03 Productos\Preparacion Productos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\04 Tiendas">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="180,42"
+          Id="Package\04 Tiendas\Preparacion Tiendas"
+          TopLeft="5.50000000000001,107.5" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\04 Tiendas\Origen BikeStores"
+          TopLeft="11.5,5.5" />
+        <EdgeLayout
+          Id="Package\04 Tiendas.Paths[OLE DB Source Output]"
+          TopLeft="95.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\04 Tiendas\Origen BikeStores">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\04 Tiendas\Preparacion Tiendas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\05 Empleados">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="168,42"
+          Id="Package\05 Empleados\Origen BikeStores"
+          TopLeft="19.5,5.5" />
+        <NodeLayout
+          Size="196,42"
+          Id="Package\05 Empleados\Preparacion Empleados"
+          TopLeft="5.50000000000003,209.5" />
+        <NodeLayout
+          Size="166,42"
+          Id="Package\05 Empleados\Nombre completo"
+          TopLeft="20.5,107.5" />
+        <EdgeLayout
+          Id="Package\05 Empleados.Paths[Derived Column Output]"
+          TopLeft="103.5,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\05 Empleados.Paths[OLE DB Source Output]"
+          TopLeft="103.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\05 Empleados\Preparacion Empleados">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\06 Ordenes">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="183,42"
+          Id="Package\06 Ordenes\Preparacion Ordenes"
+          TopLeft="5.50000000000001,107.5" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\06 Ordenes\Origen BikeStores"
+          TopLeft="13,5.5" />
+        <EdgeLayout
+          Id="Package\06 Ordenes.Paths[OLE DB Source Output]"
+          TopLeft="97,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\06 Ordenes\Preparacion Ordenes">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\07 Lineas">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="NaN,NaN"
+          Id="Package\07 Lineas\Origen BikeStores"
+          TopLeft="NaN,NaN" />
+        <NodeLayout
+          Size="NaN,NaN"
+          Id="Package\07 Lineas\Preparacion Lineas"
+          TopLeft="NaN,NaN" />
+        <EdgeLayout
+          Id="Package\07 Lineas.Paths[OLE DB Source Output]"
+          TopLeft="NaN,NaN">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="{assembly:Null}"
+              Start="0,0"
+              End="0,0">
+              <mssgle:Curve.Segments>
+                <assembly:Null />
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <TaskHost
+    design-time-name="Package\08 Inventario">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="190,42"
+          Id="Package\08 Inventario\Preparacion Inventario"
+          TopLeft="5.50000000000001,107.5" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\08 Inventario\Origen BikeStores"
+          TopLeft="16.5,5.5" />
+        <EdgeLayout
+          Id="Package\08 Inventario.Paths[OLE DB Source Output]"
+          TopLeft="100.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\08 Inventario\Preparacion Inventario">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\09 Calendario">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="177,42"
+          Id="Package\09 Calendario\Preparacion Fechas"
+          TopLeft="5.50000000000001,107.5" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\09 Calendario\Origen BikeStores"
+          TopLeft="10,5.5" />
+        <EdgeLayout
+          Id="Package\09 Calendario.Paths[OLE DB Source Output]"
+          TopLeft="94,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\09 Calendario\Origen BikeStores">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\09 Calendario\Preparacion Fechas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>

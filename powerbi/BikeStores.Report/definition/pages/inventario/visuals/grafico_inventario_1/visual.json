@@ -4,10 +4,10 @@
   "position": {
     "x": 496,
     "y": 302,
-    "z": 26,
+    "z": 9000,
     "height": 240,
     "width": 448,
-    "tabOrder": 27
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -211,37 +211,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "1e601b729f18712d3acf",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Inventario"
-              }
-            },
-            "Property": "Marca"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "0dd1589026f26cbdcb17",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Inventario"
-              }
-            },
-            "Property": "Unidades en inventario"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 572,
-    "z": 14,
+    "z": 14000,
     "height": 248,
     "width": 448,
-    "tabOrder": 15
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -243,65 +243,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "ee2991bb755ca6df521d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Ventas"
-              }
-            },
-            "Property": "Producto"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "dabef020a8da2f83ad88",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Ventas"
-              }
-            },
-            "Property": "Ventas netas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "cb3b5b63e1c84504d816",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Ventas"
-              }
-            },
-            "Property": "Unidades vendidas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e2be84e59b059b39b928",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Ventas"
-              }
-            },
-            "Property": "Ordenes"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

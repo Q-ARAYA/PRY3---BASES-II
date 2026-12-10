@@ -4,10 +4,10 @@
   "position": {
     "x": 968,
     "y": 572,
-    "z": 16,
+    "z": 16000,
     "height": 248,
     "width": 448,
-    "tabOrder": 17
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "lineChart",
@@ -29,24 +29,6 @@
               "queryRef": "Ventas.FechaOrden",
               "nativeQueryRef": "FechaOrden",
               "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "Ventas netas"
-                }
-              },
-              "queryRef": "Ventas.Ventas netas",
-              "nativeQueryRef": "Ventas netas"
             }
           ]
         },
@@ -79,6 +61,24 @@
               },
               "queryRef": "Ventas.Ordenes",
               "nativeQueryRef": "Ordenes"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Ventas netas"
+                }
+              },
+              "queryRef": "Ventas.Ventas netas",
+              "nativeQueryRef": "Ventas netas"
             }
           ]
         }
@@ -243,5 +243,65 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "34627e5c90799be66235",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Ventas"
+              }
+            },
+            "Property": "FechaOrden"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f1ee7011697090b5cf5d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Ventas"
+              }
+            },
+            "Property": "Ventas netas"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ca9f019660cdaae9d016",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Ventas"
+              }
+            },
+            "Property": "Unidades vendidas"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a7c387bec4bce13354c0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Ventas"
+              }
+            },
+            "Property": "Ordenes"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

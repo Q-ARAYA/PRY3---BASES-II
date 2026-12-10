@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "detalle_inventario",
   "position": {
-    "x": 24,
-    "y": 562,
-    "z": 28,
-    "height": 260,
-    "width": 1392,
-    "tabOrder": 29
+    "x": 24.072948328267479,
+    "y": 576.65653495440733,
+    "z": 11000,
+    "height": 245.10638297872342,
+    "width": 1391.8541033434651,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "tableEx",
@@ -87,6 +87,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Inventario"
+                  }
+                },
+                "Property": "Categoria"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {
@@ -126,6 +143,50 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "332.13078617502754D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Inventario.Categoria"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "353.4878830772875D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Inventario.Marca"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "262.7933169224006D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Inventario.Tienda"
           }
         }
       ]
@@ -214,79 +275,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "b4da93d8126414e0bcf3",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Inventario"
-              }
-            },
-            "Property": "Tienda"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "993f566a37f378e34b54",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Inventario"
-              }
-            },
-            "Property": "Producto"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b370a2c47c26cec104c5",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Inventario"
-              }
-            },
-            "Property": "Marca"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "56cdf24219e81662fbef",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Inventario"
-              }
-            },
-            "Property": "Categoria"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "c34458e510b4ca728297",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Inventario"
-              }
-            },
-            "Property": "Unidades en inventario"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

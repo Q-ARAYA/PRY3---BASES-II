@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 82,
-    "z": 1,
+    "z": 1000,
     "height": 82,
     "width": 400,
-    "tabOrder": 2
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "slicer",
@@ -151,23 +151,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "af604b8cf534893520bb",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Ventas"
-              }
-            },
-            "Property": "Cliente"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

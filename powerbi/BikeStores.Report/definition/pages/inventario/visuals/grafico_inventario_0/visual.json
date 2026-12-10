@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 302,
-    "z": 25,
+    "z": 8000,
     "height": 240,
     "width": 448,
-    "tabOrder": 26
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -211,37 +211,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "66a4692e2a65498d77dd",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Inventario"
-              }
-            },
-            "Property": "Categoria"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "47c5fb1f281be01a2bd4",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Inventario"
-              }
-            },
-            "Property": "Unidades en inventario"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

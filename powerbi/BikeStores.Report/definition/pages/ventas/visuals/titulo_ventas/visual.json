@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "titulo_ventas",
   "position": {
     "x": 24,
     "y": 16,
-    "width": 1392,
-    "height": 52,
     "z": 0,
-    "tabOrder": 1
+    "height": 52,
+    "width": 1392,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "24pt",
-                      "color": "#2563EB"
+                      "color": "#2563eb"
                     }
                   }
                 ]

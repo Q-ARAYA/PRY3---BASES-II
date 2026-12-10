@@ -1,4 +1,4 @@
-﻿# Validación de la definición local. No instala, publica ni procesa SSAS.
+# Validación de la definición local. No instala, publica ni procesa SSAS.
 param([switch]$ProbarLectura)
 $ErrorActionPreference='Stop';[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 if($PSVersionTable.PSEdition -ne 'Desktop'){throw 'Usar Windows PowerShell 5.1.'}
@@ -48,7 +48,7 @@ if($ProbarLectura){
  $ctx=ContextoRegistro $raiz;$d=@{}
  Get-Content -LiteralPath (Join-Path $raiz '.env.ssas')|ForEach-Object{if($_ -match '^([A-Z_]+)=(.*)$'){$d[$matches[1]]=$matches[2]}}
  $b=New-Object Data.SqlClient.SqlConnectionStringBuilder
- $b['Data Source']='tcp:127.0.0.1,'+$ctx.Puerto;$b['Initial Catalog']='BikeStoresDW';$b['User ID']='bikestores_ssas';$b['Password']=$d.SSAS_SQL_PASSWORD;$b['Encrypt']=$true;$b['TrustServerCertificate']=$true;$b['Connect Timeout']=5
+ $b['Data Source']='tcp:127.0.0.1,'+$ctx.Puerto;$b['Initial Catalog']='BikeStoresDW_IntegralSSIS';$b['User ID']='bikestores_ssas';$b['Password']=$d.SSAS_SQL_PASSWORD;$b['Encrypt']=$true;$b['TrustServerCertificate']=$true;$b['Connect Timeout']=5
  $cn=New-Object Data.SqlClient.SqlConnection($b.ConnectionString)
  try{
   $cn.Open();$tabla=ConsultaRegistro $cn "SELECT SUSER_SNAME() AS Usuario,IS_SRVROLEMEMBER('sysadmin') AS Administrador,(SELECT COUNT(*) FROM dw.FactVenta) AS Filas;"

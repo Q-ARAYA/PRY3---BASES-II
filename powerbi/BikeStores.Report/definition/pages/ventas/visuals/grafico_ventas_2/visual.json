@@ -4,10 +4,10 @@
   "position": {
     "x": 968,
     "y": 302,
-    "z": 13,
+    "z": 13000,
     "height": 248,
     "width": 448,
-    "tabOrder": 14
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -29,24 +29,6 @@
               "queryRef": "Ventas.Empleado",
               "nativeQueryRef": "Empleado",
               "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "Ventas netas"
-                }
-              },
-              "queryRef": "Ventas.Ventas netas",
-              "nativeQueryRef": "Ventas netas"
             }
           ]
         },
@@ -79,6 +61,24 @@
               },
               "queryRef": "Ventas.Ordenes",
               "nativeQueryRef": "Ordenes"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Ventas netas"
+                }
+              },
+              "queryRef": "Ventas.Ventas netas",
+              "nativeQueryRef": "Ventas netas"
             }
           ]
         }

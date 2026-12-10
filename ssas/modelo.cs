@@ -71,10 +71,10 @@ public static class CuboBikeStores {
 
     public static Database Crear(SqlConnection sql,string servidorSql) {
         db=new Database("BikeStoresOLAP","BikeStoresOLAP");db.CompatibilityLevel=1100;db.Language=3082;
-        db.Description="Cubo de ventas del Proyecto 3. Datos procedentes de BikeStoresDW en Linux.";
+        db.Description="Cubo de ventas del Proyecto 3. Datos procedentes de BikeStoresDW_IntegralSSIS en Linux.";
         db.Annotations.Add("Proyecto",Identidad);
         var ds=new RelationalDataSource(DS,DS);
-        var cs=new OleDbConnectionStringBuilder();cs.Provider="MSOLEDBSQL";cs["Data Source"]=servidorSql;cs["Initial Catalog"]="BikeStoresDW";
+        var cs=new OleDbConnectionStringBuilder();cs.Provider="MSOLEDBSQL";cs["Data Source"]=servidorSql;cs["Initial Catalog"]="BikeStoresDW_IntegralSSIS";
         cs["User ID"]="bikestores_ssas";cs["Use Encryption for Data"]=true;cs["Trust Server Certificate"]=true;
         ds.ConnectionString=cs.ConnectionString;ds.ImpersonationInfo=new ImpersonationInfo(ImpersonationMode.ImpersonateServiceAccount);db.DataSources.Add(ds);
         esquema=new DataSet(DSV);esquema.Locale=System.Globalization.CultureInfo.InvariantCulture;

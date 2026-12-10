@@ -1,5 +1,5 @@
 -- Consultas de lectura para Power BI; no modifica hechos ni dimensiones.
-USE BikeStoresDW;
+USE BikeStoresDW_IntegralSSIS;
 GO
 CREATE OR ALTER VIEW dw.vReporteVentas
 AS

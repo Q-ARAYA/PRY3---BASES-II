@@ -4,10 +4,10 @@
   "position": {
     "x": 968,
     "y": 302,
-    "z": 27,
+    "z": 10000,
     "height": 240,
     "width": 448,
-    "tabOrder": 28
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -211,37 +211,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "3a1586c0998a96283096",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Inventario"
-              }
-            },
-            "Property": "Tienda"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "8f0f7dffbc9b34fbc3fe",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Inventario"
-              }
-            },
-            "Property": "Unidades en inventario"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

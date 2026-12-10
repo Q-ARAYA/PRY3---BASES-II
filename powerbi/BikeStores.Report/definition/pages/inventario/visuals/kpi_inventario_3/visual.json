@@ -1,16 +1,38 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "kpi_inventario_3",
   "position": {
     "x": 1086,
     "y": 182,
-    "width": 330,
+    "z": 7000,
     "height": 100,
-    "z": 24,
-    "tabOrder": 25
+    "width": 330,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Inventario"
+                    }
+                  },
+                  "Property": "Fecha de captura"
+                }
+              },
+              "queryRef": "Inventario.Fecha de captura",
+              "nativeQueryRef": "Fecha de captura"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
       "labels": [
         {
@@ -140,28 +162,6 @@
           }
         }
       ]
-    },
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Inventario"
-                    }
-                  },
-                  "Property": "Fecha de captura"
-                }
-              },
-              "queryRef": "Inventario.Fecha de captura",
-              "nativeQueryRef": "Fecha de captura"
-            }
-          ]
-        }
-      }
     }
   }
 }

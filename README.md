@@ -23,7 +23,7 @@ en Windows. Es un proyecto independiente de los proyectos anteriores.
 
 ## Objetivos alcanzados
 
-- Extracción, transformación y carga de BikeStores al almacén `BikeStoresDW` mediante SSIS.
+- Extracción, transformación y carga de BikeStores al almacén `BikeStoresDW_IntegralSSIS` mediante SSIS.
 - Unión de nombres y apellidos de clientes y empleados en un nombre completo.
 - Dimensiones de producto, cliente, tienda, empleado, orden y fecha.
 - Historial SCD2 para clientes y productos; actualización SCD1 para las demás dimensiones.
@@ -65,7 +65,7 @@ En el primer acceso de Power BI, elegir autenticación **Base de datos**:
 | Dato | Valor |
 | --- | --- |
 | Servidor SQL | `127.0.0.1,1436` |
-| Base | `BikeStoresDW` |
+| Base | `BikeStoresDW_IntegralSSIS` |
 | Usuario de lectura | `bikestores_ssas` |
 | Contraseña | Valor de `SSAS_SQL_PASSWORD` en `.env.ssas` |
 | Servidor SSAS | `localhost:2384`, autenticación Windows |

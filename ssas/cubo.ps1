@@ -1,4 +1,4 @@
-﻿# Cubo SSAS multidimensional. Windows PowerShell 5.1 x64 + AMO/ADOMD.NET.
+# Cubo SSAS multidimensional. Windows PowerShell 5.1 x64 + AMO/ADOMD.NET.
 param([ValidateSet('Generar','PrepararOrigen','Publicar','Procesar','Verificar')][string]$Accion='Generar',
       [string]$Servidor='localhost:2384')
 $ErrorActionPreference='Stop';[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
@@ -23,7 +23,7 @@ function PrepararLectura{
  [void](ConsultaRegistro $sql @'
 IF SUSER_ID(N'bikestores_ssas') IS NULL
 BEGIN
- DECLARE @crear nvarchar(max)=N'CREATE LOGIN [bikestores_ssas] WITH PASSWORD=N'''+REPLACE(@pwd,N'''',N'''''')+N''',DEFAULT_DATABASE=[BikeStoresDW],CHECK_POLICY=ON;';
+ DECLARE @crear nvarchar(max)=N'CREATE LOGIN [bikestores_ssas] WITH PASSWORD=N'''+REPLACE(@pwd,N'''',N'''''')+N''',DEFAULT_DATABASE=[BikeStoresDW_IntegralSSIS],CHECK_POLICY=ON;';
  EXEC(@crear);
 END;
 IF USER_ID(N'bikestores_ssas') IS NULL CREATE USER [bikestores_ssas] FOR LOGIN [bikestores_ssas];
@@ -136,7 +136,7 @@ function Verificar{
  Write-Output ('Comprobaciones MDX/SQL aprobadas: '+$n)
 }
 try{
- CargarBibliotecas;$sql=AbrirRegistro $ctx
+ CargarBibliotecas;$sql=AbrirRegistro $ctx;$sql.ChangeDatabase('BikeStoresDW_IntegralSSIS')
  $r=ConsultaRegistro $sql "DECLARE @r int; EXEC @r=sys.sp_getapplock @Resource=N'BikeStoresDW.CargaInicial',@LockMode=N'Exclusive',@LockOwner=N'Session',@LockTimeout=0; SELECT @r AS R;"
  if($r.Rows[0].R -lt 0){throw 'Hay otra carga/proceso del DW en curso; esperar antes de procesar el cubo.'};$gate=$true
  if($Accion -eq 'Generar'){[void](CrearXmla)}elseif($Accion -eq 'PrepararOrigen'){PrepararLectura;Write-Output 'Origen preparado: login de lectura y .env.ssas con procesamiento desactivado.'}else{

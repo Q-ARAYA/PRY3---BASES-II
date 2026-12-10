@@ -88,7 +88,7 @@ table Inventario
 		mode: directQuery
 		source =
 				let
-				    Origen = Sql.Database("127.0.0.1,1436", "BikeStoresDW", [CreateNavigationProperties=false]),
+				    Origen = Sql.Database("127.0.0.1,1436", "BikeStoresDW_IntegralSSIS", [CreateNavigationProperties=false]),
 				    Datos = Origen{[Schema="dw", Item="vReporteInventarioActual"]}[Data]
 				in
 				    Datos

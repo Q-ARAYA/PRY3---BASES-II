@@ -1,16 +1,38 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "kpi_ventas_2",
   "position": {
     "x": 492,
     "y": 182,
-    "width": 222,
+    "z": 7000,
     "height": 100,
-    "z": 7,
-    "tabOrder": 8
+    "width": 222,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Descuentos"
+                }
+              },
+              "queryRef": "Ventas.Descuentos",
+              "nativeQueryRef": "Descuentos"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
       "labels": [
         {
@@ -140,28 +162,6 @@
           }
         }
       ]
-    },
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ventas"
-                    }
-                  },
-                  "Property": "Descuentos"
-                }
-              },
-              "queryRef": "Ventas.Descuentos",
-              "nativeQueryRef": "Descuentos"
-            }
-          ]
-        }
-      }
     }
   }
 }
