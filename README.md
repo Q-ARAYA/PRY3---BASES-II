@@ -283,7 +283,7 @@ Configurá OLE DB Command, Guardá y ejecutá solo CargarInventario.dtsx si Cale
 
 ##
 
-TITLE: Microsoft Visual Studio
+- Microsoft Visual Studio
 ------------------------------
 
 Error en Data Flow Task [Conditional Split [277]]: Attempt to find the input column named "FechaOrdenKeyActual" failed with error code 0xC0010009. The input column specified was not found in the input column collection.
